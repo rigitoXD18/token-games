@@ -1,0 +1,33 @@
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables privadas
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Comprobantes y archivos privados
+**/comprobantes_privados/
+**/uploads/productos/
+
+# Respaldos
+*.backup
+*.dump
+*.sql
+*.sql.gz
+TOKEN_RESPALDOS/
+
+# Compilaciones
+dist/
+**/dist/
+
+# Logs
+*.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db

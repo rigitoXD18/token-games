@@ -1,0 +1,790 @@
+
+/* ==========================================
+   TOKEN GAMES V10
+   COMPLEMENTOS DEL CARRITO PREMIUM
+========================================== */
+
+.cp6-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, .82);
+  backdrop-filter: blur(8px);
+}
+
+.cp6-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 510px);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: #0d0f19;
+  color: #fff;
+  border-left: 1px solid #ffffff25;
+  box-shadow: -20px 0 80px #0009;
+}
+
+.cp6-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-shrink: 0;
+  padding: 24px;
+  border-bottom: 1px solid #ffffff26;
+}
+
+.cp6-header-info h2 {
+  margin: 10px 0 6px;
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: 34px;
+}
+
+.cp6-header-info h2 span {
+  color: #8b5df6;
+}
+
+.cp6-header-info p {
+  margin: 0;
+  color: #afb3c5;
+  font-size: 12px;
+}
+
+.cp6-eyebrow {
+  color: #8aedfc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.cp6-cerrar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  background: #ffffff0c;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cp6-contenido {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px;
+  scrollbar-color: #543c7d transparent;
+}
+
+.cp6-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.cp6-producto {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #ffffff21;
+}
+
+.cp6-foto {
+  display: grid;
+  place-items: center;
+  width: 95px;
+  height: 120px;
+  overflow: hidden;
+  background: #1a1d31;
+  color: #8cedfc;
+}
+
+.cp6-foto img {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+}
+
+.cp6-producto-info {
+  min-width: 0;
+}
+
+.cp6-producto-info small {
+  color: #86ecfc;
+  font-size: 10px;
+}
+
+.cp6-producto-info h3 {
+  margin: 7px 0;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.cp6-producto-info > strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+.cp6-producto-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.cp6-cantidad {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ffffff30;
+}
+
+.cp6-cantidad button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cp6-cantidad button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.cp6-cantidad span {
+  min-width: 30px;
+  text-align: center;
+  color: white;
+  font-size: 13px;
+}
+
+.cp6-eliminar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff30;
+  background: transparent;
+  color: #86ecfc;
+  cursor: pointer;
+}
+
+.cp6-subtotal-item {
+  margin: 12px 0 0;
+  color: #aaaebe;
+  font-size: 11px;
+}
+
+.cp6-vaciar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 15px 0 22px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #94eefc;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.cp6-cliente {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff23;
+}
+
+.cp6-seccion-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: #7bebfc;
+}
+
+.cp6-seccion-titulo h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .09em;
+}
+
+.cp6-cliente label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #d3d6e4;
+  font-size: 12px;
+}
+
+.cp6-cliente input {
+  width: 100%;
+  min-height: 47px;
+  padding: 0 13px;
+  border: 1px solid #ffffff35;
+  background: #0a0c14;
+  color: white;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.cp6-cliente input:focus {
+  border-color: #51e4fb;
+}
+
+.cp6-privacidad,
+.cp6-envio,
+.cp6-whatsapp,
+.cp6-aviso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a7abba;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.cp6-checkout {
+  padding-top: 23px;
+}
+
+.cp6-total-final {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-top: 1px solid #ffffff31;
+}
+
+.cp6-total-final span {
+  color: #b3f3fd;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.cp6-total-final strong {
+  font-size: 26px;
+  font-weight: 850;
+}
+
+.cp6-ahorro {
+  color: #8af1b6;
+  font-size: 12px;
+}
+
+.cp6-cupon-pendiente {
+  color: #b2f3fd;
+  font-size: 12px;
+}
+
+.cp6-confirmar,
+.cp6-explorar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 17px;
+  border: 1px solid #8b5df6;
+  background: #8b5df6;
+  color: white;
+  font-weight: 850;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cp6-confirmar:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.cp6-vacio {
+  padding: 65px 12px;
+  text-align: center;
+}
+
+.cp6-vacio-icono {
+  color: #75e9fb;
+}
+
+.cp6-vacio h3 {
+  font-family: var(--pn-display);
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.cp6-vacio p {
+  color: #a5a9b9;
+  line-height: 1.7;
+}
+
+.cp6-explorar {
+  margin-top: 23px;
+}
+
+.tienda .cp6-pie,
+.cp6-pie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 16px;
+  border-top: 1px solid #ffffff27;
+  background: #0e101c;
+  color: #aeb3c5;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 450px) {
+  .cp6-header {
+    padding: 18px;
+  }
+
+  .cp6-contenido {
+    padding: 17px;
+  }
+
+  .cp6-producto {
+    grid-template-columns: 85px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cp6-foto {
+    width: 85px;
+    height: 108px;
+  }
+
+  .cp6-total-final strong {
+    font-size: 22px;
+  }
+}
+
+/* ============================================
+   COMBOS TOKEN GAMES EN EL CARRITO
+   ============================================ */
+
+.cp6-combo {
+  border-color: rgba(121, 68, 245, 0.38);
+  background:
+    linear-gradient(135deg, rgba(121, 68, 245, 0.08), transparent 60%),
+    transparent;
+}
+
+.cp6-combo .cp6-foto {
+  position: relative;
+}
+
+.cp6-combo .cp6-foto img {
+  padding: 0;
+  object-fit: cover;
+}
+
+.cp6-combo-insignia {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #7944f5;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px rgba(121, 68, 245, 0.7);
+}
+
+.cp6-combo-precio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cp6-combo-precio del {
+  font-size: 12px;
+  font-weight: 400;
+  color: #a9acb8;
+  text-decoration-color: rgba(151, 110, 247, 0.8);
+}
+
+.cp6-combo-incluye {
+  margin: 6px 0 2px;
+  font-size: 12px;
+  color: #c8cbd8;
+}
+
+.cp6-combo-incluye summary {
+  cursor: pointer;
+  width: fit-content;
+  color: #8cedfc;
+  letter-spacing: 0.04em;
+}
+
+.cp6-combo-incluye ul {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp6-combo-incluye li span {
+  font-weight: 700;
+  color: #976ef7;
+}
+
+.cp6-combo-ahorro {
+  color: #9ef0fd;
+}
+
+/* Aviso de stock insuficiente (productos sueltos + combos) */
+.cp6-stock-alerta {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 90, 90, 0.55);
+  background: rgba(120, 12, 30, 0.35);
+  color: #ffd3d9;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cp6-stock-alerta strong {
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.cp6-stock-alerta ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.cp6-stock-alerta span {
+  color: #b0f3fd;
+  font-size: 12px;
+}
+
+/* ==========================================================
+   FASE 3 — Compra simplificada
+   ========================================================== */
+
+/* Pasos de la compra */
+.cp6-pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cp6-pasos button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  color: #9599a9;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cp6-paso-numero {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+}
+
+.cp6-pasos li.actual button {
+  border-color: rgba(151, 110, 247, 0.55);
+  color: #fff;
+}
+
+.cp6-pasos li.actual .cp6-paso-numero {
+  border-color: transparent;
+  background: linear-gradient(120deg, #7944f5, #976ef7);
+  color: #fff;
+}
+
+.cp6-pasos li.hecho button {
+  color: #c7f5e1;
+}
+
+.cp6-pasos li.hecho .cp6-paso-numero {
+  border-color: transparent;
+  background: rgba(91, 227, 166, 0.2);
+  color: #5be3a6;
+}
+
+.cp6-ancla {
+  display: block;
+  scroll-margin-top: 12px;
+}
+
+#cp6-paso-datos,
+#cp6-paso-confirmar {
+  scroll-margin-top: 12px;
+}
+
+/* Cupón plegable */
+.cp6-cupon-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin: 6px 0 10px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(151, 110, 247, 0.4);
+  background: rgba(121, 68, 245, 0.05);
+  color: #bcf5fd;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cp6-cupon-toggle svg {
+  transition: transform 0.2s;
+}
+
+.cp6-cupon-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+/* Casilla de condiciones */
+.cp6-condiciones {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+  color: #d6d9e6;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.cp6-condiciones input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: #7944f5;
+  cursor: pointer;
+}
+
+.cp6-condiciones a {
+  color: #90eefc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cp6-condiciones:has(input:checked) {
+  border-color: rgba(151, 110, 247, 0.5);
+  background: rgba(121, 68, 245, 0.06);
+}
+
+/* Confirmación del pedido */
+.cp6-confirmado {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 12px 4px 20px;
+  text-align: center;
+}
+
+.cp6-confirmado-mascotas {
+  display: flex;
+}
+
+.cp6-confirmado-mascotas img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(151, 110, 247, 0.75);
+  box-shadow: 0 0 0 4px #0b0d18, 0 0 26px rgba(121, 68, 245, 0.45);
+}
+
+.cp6-confirmado-mascotas img + img {
+  margin-left: -16px;
+}
+
+.cp6-confirmado-etiqueta {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(91, 227, 166, 0.14);
+  color: #5be3a6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cp6-confirmado h3 {
+  margin: 0;
+  font-family: var(--pn-display);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.cp6-confirmado-codigo {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(151, 110, 247, 0.45);
+  color: #d6d9e6;
+  font-size: 13px;
+}
+
+.cp6-confirmado-codigo strong {
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  user-select: all;
+}
+
+.cp6-confirmado-resumen {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+}
+
+.cp6-confirmado-resumen div {
+  display: flex;
+  justify-content: space-between;
+  color: #b9bdcd;
+  font-size: 13px;
+}
+
+.cp6-confirmado-resumen dd {
+  margin: 0;
+}
+
+.cp6-confirmado-total {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cp6-confirmado-total dt,
+.cp6-confirmado-total dd {
+  color: #fff;
+  font-family: var(--pn-display);
+  font-size: 20px;
+}
+
+.cp6-confirmado > p {
+  margin: 0;
+  color: #b9bdcd;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cp6-confirmado-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  text-decoration: none;
+}
+
+.cp6-confirmado-seguir {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cp6-confirmado small {
+  color: #84889a;
+  font-size: 11px;
+}
+
+.cp6-confirmado > p.cp6-confirmado-reserva {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+}
+
+.cp6-confirmado-consultar {
+  color: #73e9fb;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .cp6-pasos button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 4px;
+    font-size: 10px;
+    text-align: center;
+  }
+}
+
+/* El botón plegable ya dice «¿Tienes un cupón?»: sin cabecera duplicada. */
+#cp6-cupon .cc10-cabecera {
+  display: none;
+}
+
+/* La casilla no hereda los estilos de los campos de texto
+   (.cp6-cliente input / .cp6-cliente label). */
+.cp6-cliente label.cp6-condiciones {
+  display: grid;
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+.cp6-cliente .cp6-condiciones input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}

@@ -1,0 +1,404 @@
+
+/* ==========================================
+   TOKEN GAMES AFTER DARK
+   MENÚ MÓVIL PREMIUM V8
+========================================== */
+
+.mm8-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(3, 2, 5, 0.83);
+  backdrop-filter: blur(9px);
+  animation: mm8-fade 0.3s ease;
+}
+
+.mm8-overlay * {
+  box-sizing: border-box;
+}
+
+.mm8-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 440px);
+  height: 100dvh;
+  overflow: hidden;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(130, 80, 246, 0.17),
+      transparent 37%
+    ),
+    linear-gradient(160deg, #0d0f1e, #08080e 75%);
+  color: #fff;
+  box-shadow: -20px 0 70px rgba(0, 0, 0, 0.7);
+  animation: mm8-slide 0.38s cubic-bezier(.2,.8,.2,1);
+}
+
+/* HEADER */
+
+.mm8-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 84px;
+  padding: 18px 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.mm8-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mm8-brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #8b5df6;
+  box-shadow:
+    0 0 0 5px rgba(139, 93, 246, 0.12),
+    0 0 24px rgba(139, 93, 246, 0.75);
+}
+
+.mm8-brand > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mm8-brand strong {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.mm8-brand small {
+  color: #72e9fb;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+}
+
+.mm8-close {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+}
+
+.mm8-close:hover {
+  background: rgba(139, 93, 246, 0.25);
+  border-color: #8b5df6;
+}
+
+/* CONTENIDO */
+
+.mm8-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 30px 25px;
+  scrollbar-color: #523782 transparent;
+}
+
+.mm8-intro {
+  padding-bottom: 33px;
+}
+
+.mm8-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8feefc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.mm8-intro h2 {
+  margin: 21px 0 16px;
+  font-family: var(--pn-ui);
+  font-size: clamp(36px, 9vw, 52px);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+}
+
+.mm8-intro h2 em {
+  font-family: var(--pn-display);
+  color: #976ef7;
+  font-weight: 400;
+}
+
+.mm8-intro p {
+  max-width: 310px;
+  margin: 0;
+  color: #a8acba;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* CATEGORÍAS */
+
+.mm8-section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ffffff2e;
+  color: #80ebfc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.mm8-categories {
+  display: flex;
+  flex-direction: column;
+}
+
+.mm8-category {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 19px 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    padding 0.25s ease;
+}
+
+.mm8-category:hover,
+.mm8-category:focus-visible {
+  padding-left: 12px;
+  background: rgba(139, 93, 246, 0.08);
+}
+
+.mm8-number {
+  width: 33px;
+  flex-shrink: 0;
+  color: #5de6fb;
+  font-family: var(--pn-display);
+  font-size: 20px;
+}
+
+.mm8-category-name {
+  flex: 1;
+  font-family: var(--pn-display);
+  font-size: clamp(22px, 6vw, 29px);
+  letter-spacing: -0.035em;
+}
+
+.mm8-category > svg {
+  color: #7eebfc;
+  transition: transform 0.25s ease;
+}
+
+.mm8-category:hover > svg {
+  transform: translate(3px, -3px);
+}
+
+/* ENLACES SECUNDARIOS */
+
+.mm8-quick-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 27px;
+}
+
+.mm8-quick-links button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid #ffffff29;
+  background: #ffffff08;
+  color: #c2c6d8;
+  text-align: left;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mm8-quick-links button:hover {
+  border-color: #5fe6fb;
+  background: #8b5df613;
+}
+
+.mm8-quick-links svg {
+  color: #70e9fb;
+  flex-shrink: 0;
+}
+
+/* BOTONES PRINCIPALES */
+
+.mm8-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 31px;
+}
+
+.mm8-cart,
+.mm8-whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #8b5df6;
+  background: #8b5df6;
+  color: white;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+}
+
+.mm8-cart > span {
+  flex: 1;
+  text-align: left;
+}
+
+.mm8-cart > strong {
+  display: grid;
+  place-items: center;
+  min-width: 27px;
+  min-height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  color: #6c32f4;
+}
+
+.mm8-whatsapp {
+  border-color: #ffffff34;
+  background: #ffffff08;
+}
+
+.mm8-whatsapp > svg:last-child {
+  margin-left: auto;
+}
+
+.mm8-whatsapp:hover {
+  background: #ffffff16;
+}
+
+.mm8-cart:hover {
+  background: #6527f4;
+}
+
+/* PIE DE MENÚ */
+
+.mm8-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 13px 25px;
+  flex-shrink: 0;
+  border-top: 1px solid #ffffff23;
+  color: #aaaebf;
+  background: #090b12;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.mm8-footer svg {
+  color: #7bebfc;
+}
+
+/* ANIMACIONES */
+
+@keyframes mm8-slide {
+  from {
+    transform: translateX(80px);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes mm8-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ADAPTACIÓN */
+
+@media (max-width: 390px) {
+  .mm8-header {
+    padding: 15px 19px;
+  }
+
+  .mm8-content {
+    padding: 24px 19px;
+  }
+
+  .mm8-category {
+    padding: 16px 3px;
+  }
+
+  .mm8-footer {
+    padding: 13px 19px;
+  }
+}
+
+/* Evitar menú duplicado con el nav existente */
+
+@media (max-width: 900px) {
+  .tienda .nav,
+  .tienda .nav.abierto {
+    display: none !important;
+  }
+}
+
+/* El nuevo menú es exclusivo para móviles */
+
+@media (min-width: 901px) {
+  .mm8-overlay {
+    display: none;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .mm8-overlay,
+  .mm8-panel,
+  .mm8-category,
+  .mm8-category > svg {
+    animation: none;
+    transition: none;
+  }
+}

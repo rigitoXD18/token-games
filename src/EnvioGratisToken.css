@@ -1,0 +1,112 @@
+/* Banner TOKEN GAMES · envío gratis nacional */
+.pc-envio-nacional {
+  position: relative;
+  overflow: hidden;
+  max-width: 1240px;
+  margin: 24px auto;
+  padding: clamp(26px, 5vw, 50px) 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(112, 56, 244, .48);
+  background: radial-gradient(circle at 80% 20%, rgba(112, 56, 244, .21), transparent 45%),
+              linear-gradient(125deg, #07080f, #0a0e25 58%, #070810);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 16px 38px rgba(0,0,0,.21), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.pc-envio-nacional-brillo {
+  pointer-events: none;
+  position: absolute;
+  width: 240px; height: 240px;
+  right: -120px; top: -140px;
+  border-radius: 50%;
+  background: #7038f4;
+  filter: blur(110px);
+  opacity: .5;
+}
+.pc-envio-nacional-cuerpo { position: relative; z-index: 1; }
+.pc-envio-nacional-kicker {
+  font-size: 11px;
+  letter-spacing: .21em;
+  font-weight: 800;
+  color: #5de6fb;
+}
+.pc-envio-nacional h2 {
+  max-width: 850px;
+  margin: 16px auto;
+  font-size: clamp(25px, 3.9vw, 43px);
+  line-height: 1.18;
+  font-weight: 850;
+  letter-spacing: -.03em;
+}
+.pc-envio-nacional h2 span { color: #9368f7; }
+.pc-envio-nacional-destacado {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px auto 14px;
+  font-size: clamp(13px, 1.7vw, 16px);
+  font-weight: 800;
+  letter-spacing: .015em;
+}
+.pc-envio-nacional-destacado svg { color: #9368f7; flex-shrink: 0; }
+.pc-envio-nacional-umbral {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 12px 25px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 850;
+  background: #7038f4;
+  box-shadow: 0 8px 22px rgba(112, 56, 244, .26);
+}
+.pc-envio-nacional-copy { color: #b5f3fd; margin: 16px auto 0; font-size: 13px; }
+.pc-envio-nacional-progreso {
+  max-width: 550px;
+  margin: 17px auto 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(147, 104, 247, .3);
+  background: rgba(147, 104, 247, .085);
+  color: #e6eafb;
+  font-size: 13px;
+}
+.pc-envio-nacional-accion {
+  margin-top: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(255,255,255,.24);
+  color: #fff;
+  background: rgba(255,255,255,.065);
+  padding: 10px 19px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+.pc-envio-nacional-accion:hover { background: rgba(112, 56, 244, .2); transform: translateY(-2px); }
+.pc-envio-nacional-accion:focus-visible { outline: 2px solid #5de6fb; outline-offset: 3px; }
+@media (max-width: 680px) {
+  .pc-envio-nacional { margin: 12px 10px; border-radius: 18px; padding: 29px 16px; }
+  .pc-envio-nacional-destacado { line-height: 1.5; }
+  .pc-envio-nacional-kicker { letter-spacing: .1em; }
+}
+/* TOKEN GAMES · experiencia de envío nacional en el carrito */
+.pc-cart-envio {
+  margin: 20px 0 18px; padding: 20px;
+  color: #fff; background: linear-gradient(135deg,#090a16,#0d112a);
+  border: 1px solid rgba(112, 56, 244, .55); border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(112, 56, 244, .1);
+}
+.pc-cart-envio-top { display: flex; align-items: center; gap: 10px; color:#5de6fb; font-weight: 800; letter-spacing: .065em; font-size: 11px; }
+.pc-cart-envio p { margin: 12px 0; line-height: 1.5; font-size: 14px; color: #e8eaf2; }
+.pc-cart-envio p strong { color: #7bebfc; }
+.pc-cart-envio p.pc-cart-envio-logrado { color: #fff; font-weight: 750; }
+.pc-cart-envio-barra { width: 100%; height: 8px; overflow:hidden; border-radius: 99px; background: rgba(255,255,255,.12); }
+.pc-cart-envio-barra span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#7038f4,#7febfc); transition:width .3s ease; }
+.pc-cart-envio small { display:block; margin-top: 10px; color:#b3b8cc; font-size: 11px; line-height:1.5; }
+@media(max-width:480px) { .pc-cart-envio { padding: 16px; } .pc-cart-envio-top { font-size: 10px; } }

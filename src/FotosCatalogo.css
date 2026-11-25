@@ -1,0 +1,58 @@
+/* TOKEN GAMES - Fotos de catálogo corregidas.
+   Este archivo se importa DESPUÉS de App.css. */
+.tienda .ad-v4-card-photo.pina-fotos-fix {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Se usa el botón original de detalle, no uno nuevo. */
+.tienda .ad-v4-card-photo .token-producto-abrir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(12px, 5%, 28px);
+}
+
+.tienda .ad-v4-card-photo .token-producto-abrir .pcfoto-imagen {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  box-sizing: border-box;
+  z-index: 1;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .28));
+}
+
+.tienda .ad-v4-card-photo .pcfoto-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 10px;
+  text-align: center;
+}
+
+/* Defensa adicional frente a estilos heredados que ignoren hidden. */
+.tienda .ad-v4-card-photo [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  .tienda .ad-v4-card-photo .token-producto-abrir {
+    padding: 10px 10px 23px;
+  }
+}

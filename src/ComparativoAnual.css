@@ -1,0 +1,226 @@
+
+/* ============================================
+   TOKEN GAMES - COMPARACIÓN ANUAL
+============================================ */
+
+.ca-panel {
+  background: #0a0c18;
+  border: 1px solid #4c386f;
+  border-radius: 18px;
+  padding: 26px;
+  color: white;
+  min-width: 0;
+}
+
+.ca-header,
+.ca-titulo,
+.ca-controles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ca-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.ca-titulo svg {
+  color: #976ef7;
+  flex-shrink: 0;
+}
+
+.ca-titulo span {
+  color: #8bedfc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ca-titulo h2 {
+  margin: 6px 0;
+  font-size: 23px;
+}
+
+.ca-titulo p {
+  margin: 0;
+  color: #aab0c8;
+  font-size: 13px;
+}
+
+.ca-controles label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #bbc1da;
+  font-size: 12px;
+}
+
+.ca-controles select,
+.ca-controles button {
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid #510df1;
+  background: #13162c;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ca-controles button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #7944f5;
+  border-color: #7944f5;
+}
+
+.ca-controles button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ca-metricas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.ca-metricas article {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 120px;
+  padding: 19px;
+  background: linear-gradient(145deg, #181c35, #0f111f);
+  border: 1px solid #4b386c;
+  border-radius: 13px;
+}
+
+.ca-metricas span,
+.ca-resumen span {
+  color: #b1b7d0;
+  font-size: 12px;
+}
+
+.ca-metricas strong {
+  font-size: clamp(17px, 2vw, 24px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.ca-metricas .ca-destacado {
+  border-color: #7944f5;
+  background: linear-gradient(145deg, #161d4b, #0e1124);
+}
+
+.ca-destacado strong {
+  color: #93eefc;
+}
+
+.ca-positivo {
+  color: #75e9ad;
+}
+
+.ca-negativo {
+  color: #8feefc;
+}
+
+.ca-grafico {
+  padding: 22px 12px 9px 0;
+  border-radius: 13px;
+  border: 1px solid #44365d;
+  background: #111323;
+  margin-bottom: 22px;
+}
+
+.ca-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ca-resumen > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #15182d;
+  border: 1px solid #44365e;
+  border-radius: 11px;
+  padding: 17px;
+  min-width: 0;
+}
+
+.ca-resumen strong {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.ca-nota {
+  margin: 20px 0 0;
+  padding: 15px;
+  border-left: 3px solid #976ef7;
+  background: #171a2f;
+  border-radius: 7px;
+  color: #babfd3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ca-error {
+  padding: 15px;
+  border: 1px solid #6a2ff4;
+  border-radius: 10px;
+  color: #c6f6fe;
+  background: #192053;
+}
+
+.ca-mensaje {
+  padding: 25px;
+  text-align: center;
+  color: #b3b9d0;
+}
+
+@media (max-width: 1100px) {
+  .ca-metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ca-panel {
+    padding: 17px;
+  }
+
+  .ca-header {
+    align-items: stretch;
+  }
+
+  .ca-controles {
+    width: 100%;
+  }
+
+  .ca-resumen {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 470px) {
+  .ca-metricas {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-controles {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ca-controles button {
+    justify-content: center;
+  }
+}

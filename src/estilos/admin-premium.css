@@ -1,0 +1,511 @@
+/* ==========================================================
+   TOKEN GAMES — Refinamiento visual del PANEL ADMINISTRATIVO
+   ----------------------------------------------------------
+   Capa final sobre Admin.css, PremiumAdmin.css y los módulos.
+   Acotada a .token-admin-layout y .admin-login-pagina.
+   Solo presentación: no cambia estados, rutas ni endpoints.
+   ========================================================== */
+
+/* ---------- 1. Login: composición dividida con Nova y Bit ---------- */
+
+.admin-login-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  font-family: var(--pn-ui);
+  background:
+    radial-gradient(60% 60% at 25% 40%, rgba(121, 68, 245, 0.18), transparent 70%),
+    var(--pn-noche);
+}
+
+.pn-login-arte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pn-e-4);
+  padding: var(--pn-e-7);
+  overflow: hidden;
+  border-right: 1px solid var(--pn-linea);
+}
+
+.pn-login-arte-halo {
+  position: absolute;
+  inset: 12% 10% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(151, 110, 247, 0.6);
+  box-shadow: 0 0 60px rgba(121, 68, 245, 0.45), inset 0 0 60px rgba(121, 68, 245, 0.25);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.pn-login-mascotas {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Medallones: las ilustraciones traen su propio fondo y aro de neón. */
+.pn-login-mascotas img {
+  width: clamp(150px, 15vw, 220px);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(151, 110, 247, 0.7);
+  background: #07080f;
+  box-shadow: 0 0 0 8px rgba(5, 5, 10, 0.92), 0 0 60px rgba(121, 68, 245, 0.45);
+}
+
+.pn-login-mascotas img:first-child {
+  transform: translateX(14px) translateY(-14px);
+}
+
+.pn-login-mascotas img:last-child {
+  transform: translateX(-14px) translateY(14px);
+}
+
+.pn-login-arte-marca {
+  position: relative;
+  margin-top: var(--pn-e-4);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--pn-rosa);
+}
+
+.pn-login-arte-frase {
+  position: relative;
+  margin: 0;
+  max-width: 420px;
+  text-align: center;
+  font-family: var(--pn-display);
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--pn-texto);
+}
+
+.pn-login-arte-frase em {
+  color: var(--pn-rosa);
+}
+
+.admin-login-pagina .admin-login.token-login-premium {
+  align-self: center;
+  justify-self: center;
+  width: min(440px, calc(100% - 40px));
+  margin: var(--pn-e-7) 0;
+  padding: 42px 38px;
+  border-radius: var(--pn-r-xl);
+  border: 1px solid var(--pn-linea-rosa);
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(121, 68, 245, 0.12), transparent 70%),
+    linear-gradient(160deg, #0d0f1d, #080910);
+  box-shadow: var(--pn-sombra-2), 0 30px 90px -40px rgba(121, 68, 245, 0.5);
+}
+
+.admin-login.token-login-premium h1 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3vw, 38px);
+  letter-spacing: -0.03em;
+}
+
+.admin-login.token-login-premium .token-login-marca {
+  letter-spacing: var(--pn-tracking-eyebrow);
+  color: var(--pn-rosa);
+}
+
+.admin-login.token-login-premium .token-login-logo {
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea-rosa);
+  background: rgba(121, 68, 245, 0.1);
+}
+
+.admin-login.token-login-premium .token-login-campo > input,
+.admin-login.token-login-premium .token-login-password input {
+  min-height: 50px;
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea-2);
+  background: rgba(5, 5, 10, 0.65);
+  color: var(--pn-texto);
+  font-family: var(--pn-ui);
+  transition: border-color var(--pn-rapido), box-shadow var(--pn-rapido);
+}
+
+.admin-login.token-login-premium .token-login-campo > input:focus,
+.admin-login.token-login-premium .token-login-password input:focus {
+  outline: none;
+  border-color: var(--pn-rosa);
+  box-shadow: var(--pn-foco);
+}
+
+.admin-login.token-login-premium .token-login-ingresar {
+  min-height: 52px;
+  border-radius: var(--pn-r-pill);
+  border: 0;
+  background: var(--pn-grad-marca);
+  font-family: var(--pn-ui);
+  letter-spacing: 0.08em;
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.admin-login.token-login-premium .token-login-ingresar:hover:not(:disabled) {
+  box-shadow: var(--pn-brillo);
+}
+
+@media (max-width: 900px) {
+  .admin-login-pagina {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .pn-login-arte {
+    padding: var(--pn-e-6) var(--pn-e-4) 0;
+    border-right: 0;
+  }
+
+  .pn-login-arte-halo,
+  .pn-login-arte-frase {
+    display: none;
+  }
+
+  .pn-login-mascotas img {
+    width: clamp(96px, 30vw, 150px);
+  }
+
+  .admin-login-pagina .admin-login.token-login-premium {
+    margin: var(--pn-e-4) auto var(--pn-e-6);
+    padding: 32px 24px;
+  }
+}
+
+/* ---------- 2. Estructura del panel ---------- */
+
+.token-admin-layout {
+  font-family: var(--pn-ui);
+  background: var(--pn-noche);
+  color: var(--pn-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+.token-admin-layout .token-sidebar {
+  background:
+    radial-gradient(90% 40% at 0% 0%, rgba(121, 68, 245, 0.1), transparent 70%),
+    linear-gradient(180deg, #090b14 0%, #07080d 100%);
+  border-right: 1px solid var(--pn-linea);
+}
+
+.token-admin-layout .token-nav-item {
+  border-radius: var(--pn-r-md);
+  font-weight: 600;
+  color: var(--pn-texto-2);
+  transition: background var(--pn-medio), color var(--pn-medio), transform var(--pn-rapido);
+}
+
+.token-admin-layout .token-nav-item:hover {
+  color: var(--pn-texto);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Activo: barra de acento + fondo suave, en lugar del bloque fucsia macizo. */
+.token-admin-layout .token-nav-item.activo {
+  position: relative;
+  color: #fff;
+  background: linear-gradient(90deg, rgba(121, 68, 245, 0.22), rgba(121, 68, 245, 0.04));
+  box-shadow: inset 0 0 0 1px var(--pn-linea-rosa);
+}
+
+.token-admin-layout .token-nav-item.activo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--pn-grad-marca);
+  box-shadow: 0 0 12px rgba(121, 68, 245, 0.8);
+}
+
+.token-admin-layout .token-admin-principal {
+  background: var(--pn-grad-aurora), var(--pn-noche);
+}
+
+.token-admin-layout .token-admin-topbar {
+  background: rgba(6, 7, 12, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--pn-linea);
+}
+
+.token-admin-layout .token-admin-topbar-titulo h1 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.02em;
+}
+
+/* Encabezado duplicado de Inventario: el layout ya ofrece
+   "Ver tienda" y "Cerrar sesión" en el menú lateral. */
+.token-admin-contenido .admin > .admin-header {
+  display: none;
+}
+
+/* ---------- 3. Secciones, títulos e indicadores ---------- */
+
+.token-admin-layout .admin-seccion {
+  border-radius: var(--pn-r-lg);
+  border: 1px solid var(--pn-linea);
+  background: var(--pn-grad-panel);
+  box-shadow: var(--pn-sombra-1);
+}
+
+.token-admin-layout .admin-seccion h2,
+.token-admin-layout .admin-titulo h2,
+.token-admin-layout .admin-header h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 30px);
+  letter-spacing: -0.025em;
+}
+
+.token-admin-layout .admin-seccion h3 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.token-admin-layout .admin-indicador {
+  border-radius: var(--pn-r-lg);
+  border: 1px solid var(--pn-linea);
+  background:
+    radial-gradient(80% 80% at 100% 0%, rgba(121, 68, 245, 0.1), transparent 60%),
+    var(--pn-panel-2);
+  transition: border-color var(--pn-medio), transform var(--pn-medio) var(--pn-curva);
+}
+
+.token-admin-layout .admin-indicador:hover {
+  border-color: var(--pn-linea-rosa);
+  transform: translateY(-2px);
+}
+
+.token-admin-layout .admin-indicador svg {
+  color: var(--pn-rosa);
+}
+
+.token-admin-layout .admin-indicador strong {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 4. Tablas más ligeras y legibles ---------- */
+
+.token-admin-layout .admin-tabla-contenedor {
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea);
+  background: rgba(5, 5, 10, 0.45);
+}
+
+.token-admin-layout .admin-tabla th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #10121f;
+  border-bottom: 1px solid var(--pn-linea-rosa);
+  color: var(--pn-texto-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.token-admin-layout .admin-tabla td {
+  border-bottom: 1px solid var(--pn-linea);
+  color: var(--pn-texto);
+  font-size: 13px;
+}
+
+.token-admin-layout .admin-tabla tbody tr {
+  transition: background var(--pn-rapido);
+}
+
+.token-admin-layout .admin-tabla tbody tr:hover {
+  background: rgba(121, 68, 245, 0.05);
+}
+
+/* Botones dentro de tablas: discretos (antes círculos blancos). */
+.token-admin-layout .admin-tabla td button:not(.admin-primario) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  min-width: 34px;
+  margin: 2px;
+  padding: 6px 10px;
+  border-radius: var(--pn-r-sm);
+  border: 1px solid var(--pn-linea-2);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--pn-texto-2);
+  font-family: var(--pn-ui);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color var(--pn-rapido), color var(--pn-rapido), background var(--pn-rapido);
+}
+
+.token-admin-layout .admin-tabla td button:not(.admin-primario):hover:not(:disabled) {
+  border-color: var(--pn-rosa);
+  color: #fff;
+  background: rgba(121, 68, 245, 0.1);
+}
+
+/* ---------- 5. Botones, campos y búsqueda ---------- */
+
+.token-admin-layout .admin-primario {
+  border: 0;
+  border-radius: var(--pn-r-md);
+  background: var(--pn-grad-marca);
+  font-family: var(--pn-ui);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.token-admin-layout .admin-primario:hover:not(:disabled) {
+  filter: none;
+  box-shadow: var(--pn-brillo);
+}
+
+.token-admin-layout .admin-busqueda {
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea-2);
+  background: rgba(5, 5, 10, 0.6);
+  transition: border-color var(--pn-rapido), box-shadow var(--pn-rapido);
+}
+
+.token-admin-layout .admin-busqueda:focus-within {
+  border-color: var(--pn-rosa);
+  box-shadow: var(--pn-foco);
+}
+
+.token-admin-layout .admin-formulario input,
+.token-admin-layout .admin-formulario select,
+.token-admin-layout .admin-formulario textarea {
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea-2);
+  background: rgba(5, 5, 10, 0.6);
+  color: var(--pn-texto);
+  font-family: var(--pn-ui);
+  transition: border-color var(--pn-rapido), box-shadow var(--pn-rapido);
+}
+
+.token-admin-layout .admin-formulario input:focus,
+.token-admin-layout .admin-formulario select:focus,
+.token-admin-layout .admin-formulario textarea:focus {
+  outline: none;
+  border-color: var(--pn-rosa);
+  box-shadow: var(--pn-foco);
+}
+
+/* ---------- 6. Modal de detalle de pedido ---------- */
+
+.detalle-modal {
+  border-radius: var(--pn-r-xl);
+  border-color: var(--pn-linea-rosa);
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgba(121, 68, 245, 0.1), transparent 70%),
+    linear-gradient(160deg, #0d0f1d, #080910);
+  font-family: var(--pn-ui);
+}
+
+.detalle-encabezado {
+  background: #0b0d19;
+}
+
+.detalle-encabezado h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.detalle-total strong {
+  font-family: var(--pn-display);
+  font-weight: 400;
+}
+
+/* ---------- 7. Responsive ---------- */
+
+@media (max-width: 800px) {
+  .token-admin-layout .admin-tabla th {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-admin-layout .admin-indicador,
+  .token-admin-layout .token-nav-item {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   Módulos administrativos con estilos propios
+   (promociones, combos, ventas manuales, finanzas)
+   ========================================================== */
+
+.token-admin-layout .ac11-encabezado h2,
+.token-admin-layout .acb-encabezado h2,
+.token-admin-layout .acb-form-titulo h3,
+.token-admin-layout .acb-combo-cabecera h3,
+.token-admin-layout .vm18-header h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.token-admin-layout .ac11-principal,
+.token-admin-layout .acb-principal,
+.token-admin-layout .vm18-guardar {
+  border-radius: var(--pn-r-md);
+  border-color: transparent;
+  background: var(--pn-grad-marca);
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.token-admin-layout .ac11-secundario,
+.token-admin-layout .acb-secundario,
+.token-admin-layout .vm18-secundario {
+  border-radius: var(--pn-r-md);
+}
+
+.token-admin-layout .ac11-panel,
+.token-admin-layout .acb-panel {
+  border-radius: var(--pn-r-lg);
+  background: var(--pn-grad-panel);
+  border: 1px solid var(--pn-linea);
+}
+
+.token-admin-layout .acb-estadisticas > div,
+.token-admin-layout .ac11-estadisticas > div,
+.token-admin-layout .acb-combo,
+.token-admin-layout .acb-formulario {
+  border-radius: var(--pn-r-lg);
+}
+
+.token-admin-layout .acb-formulario input,
+.token-admin-layout .acb-formulario select,
+.token-admin-layout .acb-formulario textarea,
+.token-admin-layout .acb-buscador,
+.token-admin-layout .ac11-formulario input,
+.token-admin-layout .ac11-formulario select,
+.token-admin-layout .ac11-formulario textarea {
+  border-radius: var(--pn-r-sm);
+}

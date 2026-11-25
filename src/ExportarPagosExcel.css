@@ -1,0 +1,62 @@
+
+.exportar-pagos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exportar-pagos-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 46px;
+  padding: 12px 20px;
+
+  border: 1px solid #976ef7;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    110deg,
+    #723af5,
+    #4f0cc2
+  );
+
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.exportar-pagos-boton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px #7944f533;
+}
+
+.exportar-pagos-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.exportar-pagos-error {
+  max-width: 300px;
+  padding: 10px;
+  background: #191f48;
+  border: 1px solid #6325f4;
+  border-radius: 8px;
+  color: #bbf4fd;
+  font-size: 12px;
+}
+
+.exportar-girando {
+  animation: exportar-rotar 0.8s linear infinite;
+}
+
+@keyframes exportar-rotar {
+  to {
+    transform: rotate(360deg);
+  }
+}

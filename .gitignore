@@ -1,0 +1,55 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+
+# TOKEN GAMES - Archivos privados
+/backend/comprobantes_privados/
+/backend/uploads/
+
+# Archivos de configuración privados
+**/.env
+**/.env.*
+!.env.example
+
+# Dependencias
+**/node_modules/
+
+# Respaldos
+*.backup
+*.dump
+*.sql
+
+# Base local de pruebas (esquema exportado, fotos y archivos de demostración)
+.local-db/
+
+# Migraciones versionadas del esquema (sin datos ni credenciales)
+!backend/migraciones/
+!backend/migraciones/*.sql
+
+# Copias de seguridad y revisiones de producción (contienen datos reales: NUNCA subir)
+respaldos-produccion/
+
+# Base y fotos locales de desarrollo (Docker / demo)
+.local-db/

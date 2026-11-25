@@ -1,0 +1,864 @@
+/* ============================================
+   COMBOS TOKEN GAMES — sección pública
+   Paleta de la tienda: negro profundo + fucsia neón.
+   ============================================ */
+
+.cbp-seccion {
+  --cbp-fucsia: #7944f5;
+  --cbp-fucsia-suave: #976ef7;
+  --cbp-rosa-texto: #75e9fb;
+  --cbp-fondo: #06060a;
+  --cbp-panel: #090b16;
+  --cbp-panel-alto: #0e1120;
+  --cbp-linea: rgba(151, 110, 247, 0.16);
+  --cbp-texto: #f7f9fe;
+  --cbp-gris: #a9acb8;
+
+  position: relative;
+  isolation: isolate;
+  padding: 110px max(5vw, 20px) 70px;
+  color: var(--cbp-texto);
+  overflow: hidden;
+}
+
+.cbp-halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 45% at 85% 8%, rgba(121, 68, 245, 0.18), transparent 70%),
+    radial-gradient(40% 35% at 5% 90%, rgba(151, 110, 247, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.cbp-seccion::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: max(5vw, 20px);
+  right: max(5vw, 20px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cbp-linea) 20%, rgba(121, 68, 245, 0.55) 50%, var(--cbp-linea) 80%, transparent);
+}
+
+/* ---------- Encabezado ---------- */
+
+.cbp-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 42px;
+}
+
+.cbp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cbp-rosa-texto);
+}
+
+.cbp-encabezado h2 {
+  margin: 12px 0 0;
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5.2vw, 78px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.cbp-encabezado h2 em {
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cbp-fucsia-suave);
+  text-shadow: 0 0 28px rgba(121, 68, 245, 0.35);
+}
+
+.cbp-punto {
+  color: var(--cbp-fucsia);
+  text-shadow: 0 0 18px rgba(121, 68, 245, 0.9);
+}
+
+.cbp-encabezado-lado {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  max-width: 470px;
+}
+
+.cbp-encabezado-lado p {
+  margin: 0;
+  color: var(--cbp-gris);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.cbp-contador {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--pn-display);
+  font-size: 46px;
+  line-height: 0.9;
+  color: var(--cbp-fucsia-suave);
+  white-space: nowrap;
+}
+
+.cbp-contador small {
+  margin-top: 8px;
+  font-family: var(--pn-ui);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cbp-gris);
+}
+
+/* ---------- Rejilla ---------- */
+
+.cbp-rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.cbp-tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%),
+    var(--cbp-panel);
+  border: 1px solid var(--cbp-linea);
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cbp-tarjeta:hover,
+.cbp-tarjeta:focus-within {
+  transform: translateY(-4px);
+  border-color: rgba(121, 68, 245, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(121, 68, 245, 0.15),
+    0 24px 60px -24px rgba(121, 68, 245, 0.45);
+}
+
+.cbp-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(70% 70% at 50% 40%, #0e122e, #07080e 75%);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cbp-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(6, 6, 10, 0.85));
+  pointer-events: none;
+}
+
+.cbp-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.cbp-tarjeta:hover .cbp-media-img,
+.cbp-tarjeta:hover .cbp-collage img {
+  transform: scale(1.045);
+}
+
+.cbp-media-vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  color: var(--cbp-rosa-texto);
+}
+
+.cbp-media-vacia span {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cbp-gris);
+}
+
+/* Collage de productos cuando el combo no tiene imagen propia */
+.cbp-collage {
+  position: relative;
+  height: 100%;
+}
+
+.cbp-collage img {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(151, 110, 247, 0.35);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+  transition: transform 0.6s ease;
+}
+
+.cbp-collage-1 img { width: 62%; left: 19%; top: 10%; }
+.cbp-collage-2 img:nth-child(1) { left: 12%; top: 14%; rotate: -6deg; }
+.cbp-collage-2 img:nth-child(2) { right: 12%; top: 22%; rotate: 5deg; }
+.cbp-collage-3 img:nth-child(1) { left: 6%; top: 20%; rotate: -8deg; }
+.cbp-collage-3 img:nth-child(2) { left: 27%; top: 8%; z-index: 2; width: 46%; }
+.cbp-collage-3 img:nth-child(3) { right: 6%; top: 22%; rotate: 7deg; }
+
+.cbp-cinta {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(6, 6, 10, 0.72);
+  border: 1px solid rgba(151, 110, 247, 0.5);
+  backdrop-filter: blur(8px);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d8def8;
+}
+
+.cbp-sello {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--cbp-fucsia);
+  box-shadow: 0 0 0 5px rgba(121, 68, 245, 0.18), 0 0 30px rgba(121, 68, 245, 0.65);
+  font-family: var(--pn-display);
+  font-size: 21px;
+  line-height: 1;
+  color: #fff;
+  rotate: 8deg;
+}
+
+.cbp-sello small {
+  display: block;
+  margin-bottom: -10px;
+  font-family: var(--pn-ui);
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cbp-indice {
+  position: absolute;
+  left: 18px;
+  bottom: 10px;
+  z-index: 3;
+  font-family: var(--pn-display);
+  font-size: 38px;
+  font-style: italic;
+  color: rgba(247, 249, 254, 0.16);
+}
+
+/* ---------- Cuerpo ---------- */
+
+.cbp-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 22px;
+}
+
+.cbp-kicker {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cbp-rosa-texto);
+}
+
+.cbp-cuerpo h3 {
+  margin: 0;
+  font-family: var(--pn-display);
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.cbp-desc {
+  margin: 0;
+  color: var(--cbp-gris);
+  font-size: 13px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cbp-incluye {
+  display: grid;
+  gap: 7px;
+  margin: 2px 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--cbp-linea);
+  font-size: 13px;
+  color: #dcdfea;
+}
+
+.cbp-incluye li {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cbp-incluye li span {
+  flex: none;
+  min-width: 28px;
+  font-weight: 700;
+  color: var(--cbp-fucsia-suave);
+}
+
+.cbp-incluye-mas {
+  color: var(--cbp-gris);
+  font-style: italic;
+}
+
+.cbp-precios {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.cbp-precios del {
+  color: var(--cbp-gris);
+  font-size: 14px;
+  text-decoration-color: rgba(151, 110, 247, 0.8);
+}
+
+.cbp-precios strong {
+  font-family: var(--pn-display);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-shadow: 0 0 22px rgba(121, 68, 245, 0.35);
+}
+
+.cbp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.cbp-ahorro,
+.cbp-escasez {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cbp-ahorro {
+  background: rgba(121, 68, 245, 0.14);
+  color: #9ef0fd;
+  border: 1px solid rgba(121, 68, 245, 0.35);
+}
+
+.cbp-escasez {
+  margin: 0;
+  background: rgba(255, 190, 90, 0.1);
+  color: #ffcf8a;
+  border: 1px solid rgba(255, 190, 90, 0.3);
+}
+
+.cbp-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cbp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.cbp-btn-fantasma {
+  background: transparent;
+  border: 1px solid rgba(247, 249, 254, 0.22);
+  color: var(--cbp-texto);
+}
+
+.cbp-btn-fantasma:hover {
+  border-color: var(--cbp-fucsia-suave);
+  color: #d8def8;
+}
+
+.cbp-btn-principal {
+  background: var(--cbp-fucsia);
+  border: 1px solid var(--cbp-fucsia);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(121, 68, 245, 0.8);
+}
+
+.cbp-btn-principal:hover:not(:disabled) {
+  background: var(--cbp-fucsia-suave);
+  box-shadow: 0 0 0 4px rgba(121, 68, 245, 0.2), 0 14px 34px -10px rgba(121, 68, 245, 0.9);
+}
+
+.cbp-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+/* ---------- Esqueleto de carga ---------- */
+
+.cbp-esqueleto .cbp-media,
+.cbp-esqueleto .cbp-cuerpo span {
+  background: linear-gradient(90deg, #0a0c18 0%, #0f1227 50%, #0a0c18 100%);
+  background-size: 200% 100%;
+  animation: cbp-brillo 1.4s ease-in-out infinite;
+  cursor: default;
+}
+
+.cbp-esqueleto .cbp-cuerpo span {
+  display: block;
+  height: 14px;
+  border-radius: 8px;
+}
+
+.cbp-esqueleto .cbp-cuerpo span:nth-child(2) { height: 26px; width: 70%; }
+.cbp-esqueleto .cbp-cuerpo span:nth-child(3) { width: 45%; }
+
+@keyframes cbp-brillo {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* ============================================
+   DETALLE (MODAL)
+   ============================================ */
+
+.cbp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(2, 2, 5, 0.78);
+  backdrop-filter: blur(10px);
+  animation: cbp-aparecer 0.25s ease;
+}
+
+.cbp-detalle {
+  --cbp-fucsia: #7944f5;
+  --cbp-fucsia-suave: #976ef7;
+  --cbp-rosa-texto: #75e9fb;
+  --cbp-linea: rgba(151, 110, 247, 0.16);
+  --cbp-gris: #a9acb8;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  width: min(1040px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border-radius: 26px;
+  background: #080913;
+  border: 1px solid rgba(151, 110, 247, 0.28);
+  box-shadow: 0 40px 120px -30px rgba(121, 68, 245, 0.45);
+  color: #f7f9fe;
+  animation: cbp-subir 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cbp-detalle-cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 249, 254, 0.2);
+  background: rgba(6, 6, 10, 0.7);
+  color: #fff;
+}
+
+.cbp-detalle-cerrar:hover {
+  border-color: var(--cbp-fucsia-suave);
+}
+
+.cbp-detalle-media {
+  position: relative;
+  min-height: 420px;
+  background: radial-gradient(70% 70% at 50% 40%, #0e122e, #07080e 75%);
+}
+
+.cbp-detalle-media > .cbp-media-img,
+.cbp-detalle-media > .cbp-collage,
+.cbp-detalle-media > .cbp-media-vacia {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.cbp-detalle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 44px 40px 34px;
+}
+
+.cbp-detalle-info h3 {
+  margin: 0;
+  padding-right: 40px;
+  font-family: var(--pn-display);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.cbp-detalle-desc {
+  margin: 0;
+  color: var(--cbp-gris);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.cbp-detalle-lista-titulo {
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cbp-rosa-texto);
+}
+
+.cbp-detalle-lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cbp-detalle-lista li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--cbp-linea);
+}
+
+.cbp-detalle-thumb {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0e1120;
+  color: var(--cbp-rosa-texto);
+}
+
+.cbp-detalle-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cbp-detalle-nombre {
+  display: grid;
+  min-width: 0;
+}
+
+.cbp-detalle-nombre strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cbp-detalle-nombre small {
+  color: var(--cbp-gris);
+  font-size: 12px;
+}
+
+.cbp-detalle-valor {
+  color: var(--cbp-gris);
+  font-size: 13px;
+}
+
+.cbp-desglose {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px dashed var(--cbp-linea);
+}
+
+.cbp-desglose div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cbp-desglose dt {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cbp-gris);
+}
+
+.cbp-desglose dd {
+  margin: 0;
+}
+
+.cbp-desglose del {
+  color: var(--cbp-gris);
+  text-decoration-color: rgba(151, 110, 247, 0.8);
+}
+
+.cbp-desglose-precio {
+  font-family: var(--pn-display);
+  font-size: 34px;
+  text-shadow: 0 0 22px rgba(121, 68, 245, 0.35);
+}
+
+.cbp-desglose-ahorro dd {
+  font-weight: 700;
+  color: #9ef0fd;
+}
+
+.cbp-detalle-compra {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.cbp-cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(247, 249, 254, 0.2);
+  border-radius: 999px;
+}
+
+.cbp-cantidad button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+}
+
+.cbp-cantidad button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cbp-cantidad span {
+  min-width: 26px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cbp-detalle-nota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--cbp-gris);
+}
+
+@keyframes cbp-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cbp-subir {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1080px) {
+  .cbp-rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cbp-encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cbp-encabezado-lado {
+    max-width: none;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 760px) {
+  .cbp-detalle {
+    grid-template-columns: 1fr;
+  }
+
+  .cbp-detalle-media {
+    min-height: 260px;
+  }
+
+  .cbp-detalle-info {
+    padding: 26px 22px 24px;
+  }
+}
+
+/* Móvil: carrusel deslizable con imán */
+@media (max-width: 640px) {
+  .cbp-seccion {
+    padding: 80px 0 50px;
+  }
+
+  .cbp-encabezado {
+    padding: 0 5%;
+    margin-bottom: 28px;
+  }
+
+  .cbp-encabezado-lado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .cbp-contador {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 30px;
+  }
+
+  .cbp-rejilla {
+    display: flex;
+    gap: 14px;
+    padding: 4px 5% 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5%;
+    scrollbar-width: none;
+  }
+
+  .cbp-rejilla::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cbp-tarjeta {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .cbp-tarjeta:hover {
+    transform: none;
+  }
+
+  .cbp-sello {
+    width: 60px;
+    height: 60px;
+    font-size: 18px;
+  }
+
+  .cbp-btn {
+    padding: 0 10px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .cbp-overlay {
+    padding: 0;
+    align-items: end;
+  }
+
+  .cbp-detalle {
+    max-height: 92vh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .cbp-detalle-compra {
+    grid-template-columns: 1fr;
+  }
+
+  .cbp-cantidad {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbp-tarjeta,
+  .cbp-media-img,
+  .cbp-collage img,
+  .cbp-overlay,
+  .cbp-detalle,
+  .cbp-esqueleto .cbp-media,
+  .cbp-esqueleto .cbp-cuerpo span {
+    animation: none;
+    transition: none;
+  }
+}

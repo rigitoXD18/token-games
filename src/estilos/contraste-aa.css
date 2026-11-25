@@ -1,0 +1,75 @@
+/* ==========================================================
+   TOKEN GAMES — Contraste WCAG 2.1 AA en botones de acción
+   ----------------------------------------------------------
+   El degradado de marca (#7944f5 → #7debfc) con texto blanco da
+   2,4–3,9:1; AA exige 4,5:1 para texto normal. Decisión aprobada
+   («Violeta profundo»): los botones de ACCIÓN usan un violeta más
+   intenso con el mismo brillo neón, texto blanco ≥ 4,9:1.
+   El cian sigue en acentos, iconos y textos sobre negro.
+
+   Se carga al final (main.jsx y AdminProtegido.jsx). !important solo
+   en fondo/sombra: hay reglas antiguas de mayor especificidad en
+   App.css y otros archivos que no se tocan.
+   ========================================================== */
+
+:root {
+  --pn-fucsia-accion: #5816f3;          /* blanco 5,30:1 */
+  --pn-grad-accion: linear-gradient(120deg, #500dee 0%, #5816f3 50%, #5f20f3 100%); /* 4,90–5,91:1 */
+  --pn-grad-accion-hover: linear-gradient(120deg, #5816f3 0%, #5f20f3 100%);        /* 4,90–5,30:1 */
+  --pn-brillo-accion: 0 10px 28px rgba(88, 22, 243, 0.38), 0 0 0 1px rgba(151, 110, 247, 0.35);
+}
+
+/* Botones principales de compra y navegación */
+:is(
+  .boton-rosa,
+  .token-producto-comprar,
+  .edad-boton,
+  .pm16-boton-principal,
+  .pm16-contacto-whatsapp,
+  .nx-btn-principal,
+  .cp6-confirmar,
+  .pd5-comprar,
+  .cbp-btn-principal,
+  .pc-contacto-abrir,
+  .pnav-aviso-accion,
+  .sg-boton,
+  .token-login-ingresar,
+  .dpago-primario:not(.dpago-peligro),
+  .pn-btn--primario,
+  .pn-saltar,
+  .cc10-formulario button
+):not(:disabled) {
+  background: var(--pn-grad-accion) !important;
+  color: #fff !important;
+}
+
+:is(
+  .boton-rosa,
+  .token-producto-comprar,
+  .edad-boton,
+  .pm16-boton-principal,
+  .pm16-contacto-whatsapp,
+  .nx-btn-principal,
+  .cp6-confirmar,
+  .pd5-comprar,
+  .cbp-btn-principal,
+  .pc-contacto-abrir,
+  .sg-boton,
+  .token-login-ingresar,
+  .pn-btn--primario,
+  .cc10-formulario button
+):not(:disabled):hover {
+  background: var(--pn-grad-accion-hover) !important;
+  box-shadow: var(--pn-brillo-accion);
+}
+
+/* Textos internos que tenían su propio color claro */
+:is(.pd5-comprar, .cbp-btn-principal, .pc-contacto-abrir, .cp6-confirmar) :is(span, strong, small, b) {
+  color: #fff !important;
+}
+
+/* Pestañas y filtros seleccionados (fondo sólido) */
+:is(.pncat-chips .activo, .pn-manifiesto-pestanas .activa, .pngp-pestanas .activa) {
+  background: var(--pn-fucsia-accion) !important;
+  color: #fff !important;
+}

@@ -1,0 +1,7 @@
+node_modules/
+.env
+# Comprobantes bancarios privados
+backend/uploads/comprobantes_privados/
+
+# Credenciales privadas
+backend/.env

@@ -1,0 +1,281 @@
+/* ==========================================================
+   TOKEN GAMES 2.0 — CATÁLOGO (fase 1)
+   Barra de exploración, categorías, resultados, estados y
+   venta cruzada con combos.
+   ========================================================== */
+
+/* ---------- Barra de exploración (buscador + orden), fija al desplazarse ---------- */
+
+.tienda main #productos .filtros {
+  position: sticky;
+  top: 96px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.04), transparent 60%),
+    rgba(10, 12, 22, 0.88);
+}
+
+.tienda main #productos .filtros > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tienda .pncat-orden {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  color: var(--pn-texto-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tienda main .pncat-orden select {
+  min-width: 210px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea-2);
+  background: var(--pn-noche-2);
+  color: var(--pn-texto);
+  font-family: var(--pn-ui);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.tienda main .pncat-orden select:focus {
+  outline: none;
+  border-color: var(--pn-rosa);
+  box-shadow: var(--pn-foco);
+}
+
+/* ---------- Categorías como botones ---------- */
+
+.tienda .pncat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 6px;
+}
+
+.tienda .pncat-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--pn-r-pill);
+  border: 1px solid var(--pn-linea-2);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--pn-texto-2);
+  font-family: var(--pn-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--pn-rapido), background var(--pn-rapido), color var(--pn-rapido);
+}
+
+.tienda .pncat-chips button span {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: var(--pn-r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  text-align: center;
+}
+
+.tienda .pncat-chips button:hover {
+  border-color: var(--pn-rosa);
+  color: var(--pn-texto);
+}
+
+.tienda .pncat-chips button.activo {
+  border-color: transparent;
+  background: var(--pn-grad-marca);
+  color: #fff;
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.tienda .pncat-chips button.activo span {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- Resultados ---------- */
+
+.tienda .pncat-resultados {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 20px;
+  color: var(--pn-texto-3);
+  font-size: 13px;
+}
+
+.tienda .pncat-limpiar {
+  padding: 4px 12px;
+  border-radius: var(--pn-r-pill);
+  border: 1px solid var(--pn-linea-2);
+  background: transparent;
+  color: var(--pn-rosa);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tienda .pncat-limpiar:hover {
+  border-color: var(--pn-rosa);
+}
+
+.tienda .pncat-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Estados con identidad ---------- */
+
+.tienda .pncat-estado {
+  grid-column: 1 / -1;
+  padding: var(--pn-e-6) 0;
+}
+
+.tienda .pncat-esqueleto {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--pn-r-lg);
+  border: 1px solid var(--pn-linea);
+  background: var(--pn-panel);
+}
+
+.tienda .pncat-esqueleto span {
+  display: block;
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #0a0c18 0%, #11152e 50%, #0a0c18 100%);
+  background-size: 200% 100%;
+  animation: pncat-brillo 1.4s ease-in-out infinite;
+}
+
+.tienda .pncat-esqueleto span:first-child {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--pn-r-md);
+}
+
+.tienda .pncat-esqueleto span:nth-child(3) { width: 70%; height: 22px; }
+.tienda .pncat-esqueleto span:nth-child(4) { width: 40%; height: 26px; }
+
+@keyframes pncat-brillo {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* ---------- Venta cruzada con combos ---------- */
+
+.tienda .pncat-en-combo {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 6px 10px;
+  border-radius: var(--pn-r-pill);
+  border: 1px solid var(--pn-linea-rosa);
+  background: rgba(121, 68, 245, 0.08);
+  color: var(--pn-rosa-polvo);
+  font-family: var(--pn-ui);
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--pn-rapido), background var(--pn-rapido);
+}
+
+.tienda .pncat-en-combo span {
+  color: var(--pn-rosa);
+}
+
+.tienda .pncat-en-combo strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.tienda .pncat-en-combo:hover {
+  border-color: var(--pn-rosa);
+  background: rgba(121, 68, 245, 0.14);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 650px) {
+  /* En móvil la barra (buscador + orden) ocupa demasiado para ir fija. */
+  .tienda main #productos .filtros {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tienda .pncat-orden {
+    width: 100%;
+  }
+
+  .tienda .pncat-orden span {
+    display: none;
+  }
+
+  .tienda main .pncat-orden select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tienda .pncat-chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--pn-gutter));
+    padding-inline: var(--pn-gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tienda .pncat-chips button {
+    flex: none;
+  }
+
+  .tienda .pncat-en-combo {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tienda .pncat-esqueleto span {
+    animation: none;
+  }
+}
+
+/* ---------- Buscador: un solo indicador de foco y sin la «×» nativa ---------- */
+
+.tienda .bp7-input-wrap input:focus,
+.tienda .bp7-input-wrap input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.tienda .bp7-input-wrap input[type="search"]::-webkit-search-cancel-button,
+.tienda .bp7-input-wrap input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}

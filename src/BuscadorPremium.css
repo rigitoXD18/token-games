@@ -1,0 +1,205 @@
+
+/* TOKEN GAMES / SMART SEARCH V7 */
+
+.bp7-buscador {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  z-index: 15;
+}
+
+.bp7-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 13px;
+  color: #81ebfc;
+}
+
+.bp7-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: #fff;
+  background: transparent;
+  font-size: 14px;
+}
+
+.bp7-input-wrap input::placeholder {
+  color: #9b8c99;
+}
+
+.bp7-input-wrap > button {
+  border: 0;
+  background: transparent;
+  color: #b8bbc9;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.bp7-resultados {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  max-height: min(65vh, 545px);
+  overflow-y: auto;
+  border: 1px solid #ffffff31;
+  background: #0f111c;
+  box-shadow: 0 22px 60px #000b;
+  z-index: 30;
+}
+
+.bp7-encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px;
+  background: #141729;
+  color: #a6f1fd;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.bp7-resultado {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  border-top: 1px solid #ffffff16;
+}
+
+.bp7-resultado:hover,
+.bp7-resultado.activo {
+  background: #1e223d;
+}
+
+.bp7-producto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bp7-foto {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 61px;
+  height: 69px;
+  background: #1a1e32;
+  color: #7febfc;
+}
+
+.bp7-foto img {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+}
+
+.bp7-informacion {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bp7-informacion small {
+  color: #8feefc;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.bp7-informacion strong {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bp7-informacion b {
+  color: #fff;
+  font-size: 13px;
+}
+
+.bp7-agregar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  margin-left: 7px;
+  border: 1px solid #4fe4fa;
+  background: #8b5df6;
+  color: white;
+  cursor: pointer;
+}
+
+.bp7-agregar:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.bp7-sin-resultados {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 15px;
+  color: #b7bcd0;
+  text-align: center;
+}
+
+.bp7-sin-resultados p {
+  margin: 12px 0 5px;
+}
+
+.bp7-sin-resultados small {
+  color: #9398aa;
+}
+
+.bp7-ver-todos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 17px;
+  border: 0;
+  border-top: 1px solid #ffffff29;
+  background: #141626;
+  color: #9ef0fd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+
+.bp7-ver-todos:hover {
+  background: #1f233e;
+}
+
+@media (max-width: 600px) {
+  .bp7-resultados {
+    max-height: 60vh;
+  }
+
+  .bp7-encabezado {
+    font-size: 8px;
+    padding: 13px;
+  }
+
+  .bp7-foto {
+    width: 51px;
+    height: 60px;
+  }
+}

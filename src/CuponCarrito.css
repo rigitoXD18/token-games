@@ -1,0 +1,245 @@
+
+/* ==========================================
+   TOKEN GAMES PREMIUM V10
+   CUPONES DE DESCUENTO EN EL CARRITO
+========================================== */
+
+.cc10-contenedor {
+  width: 100%;
+  padding: 19px;
+  border: 1px solid rgba(255, 255, 255, .17);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(139, 93, 246, .07),
+      rgba(255, 255, 255, .025)
+    ),
+    #0e101c;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.cc10-contenedor * {
+  box-sizing: border-box;
+}
+
+.cc10-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #69e8fb;
+}
+
+.cc10-cabecera > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cc10-cabecera strong {
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .11em;
+}
+
+.cc10-cabecera span {
+  color: #a8acbd;
+  font-size: 11px;
+}
+
+.cc10-formulario {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 8px;
+}
+
+.cc10-formulario input {
+  flex: 1;
+  min-width: 0;
+  height: 47px;
+  padding: 0 12px;
+  border: 1px solid #ffffff3b;
+  border-radius: 0;
+  outline: none;
+  background: #090910;
+  color: white;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .07em;
+}
+
+.cc10-formulario input:focus {
+  border-color: #51e4fb;
+}
+
+.cc10-formulario input::placeholder {
+  color: #777b8c;
+  font-size: 10px;
+  letter-spacing: .03em;
+}
+
+.cc10-formulario button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 93px;
+  padding: 0 12px;
+  border: 1px solid #8b5df6;
+  border-radius: 0;
+  background: #8b5df6;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+
+.cc10-formulario button:hover:not(:disabled) {
+  background: #6b30f4;
+}
+
+.cc10-formulario button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.cc10-limpiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #b2b7cb;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.cc10-limpiar:hover {
+  color: #91eefc;
+}
+
+.cc10-mensaje {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cc10-mensaje.exito {
+  color: #b5f5d0;
+  border: 1px solid #59c18b4c;
+  background: #12392359;
+}
+
+.cc10-mensaje.error {
+  color: #c2f5fd;
+  border: 1px solid #4fe4fa50;
+  background: #19215959;
+}
+
+.cc10-mensaje svg {
+  flex-shrink: 0;
+}
+
+.cc10-resumen {
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff29;
+}
+
+.cc10-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+  color: #b8bccb;
+  font-size: 12px;
+}
+
+.cc10-fila strong {
+  color: #e5e9fa;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc10-fila.descuento,
+.cc10-fila.descuento strong {
+  color: #87ebb4;
+}
+
+.cc10-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff32;
+}
+
+.cc10-total span {
+  color: #b3f3fd;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .07em;
+}
+
+.cc10-total strong {
+  font-size: 25px;
+  font-weight: 850;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc10-nota {
+  margin: 12px 0 0;
+  color: #898d9b;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.cc10-spinner {
+  animation: cc10-rotar .8s linear infinite;
+}
+
+@keyframes cc10-rotar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 420px) {
+  .cc10-contenedor {
+    padding: 14px;
+  }
+
+  .cc10-total strong {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc10-spinner {
+    animation: none;
+  }
+}
+
+/* Aviso de combos: el cupón aplica solo a productos individuales */
+.cc10-nota-combos {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(151, 110, 247, 0.4);
+  background: rgba(121, 68, 245, 0.06);
+  color: #c5f6fe;
+  font-size: 12px;
+  line-height: 1.5;
+}

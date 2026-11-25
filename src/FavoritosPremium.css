@@ -1,0 +1,380 @@
+
+/* ======================================
+   TOKEN GAMES AFTER DARK
+   FAVORITOS PREMIUM V9
+====================================== */
+
+.fp9-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(2, 3, 7, .83);
+  backdrop-filter: blur(9px);
+  animation: fp9-fade .3s ease;
+}
+
+.fp9-overlay * {
+  box-sizing: border-box;
+}
+
+.fp9-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 510px);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 90% 0,
+      rgba(139, 93, 246, .13),
+      transparent 42%
+    ),
+    #0b0d15;
+  border-left: 1px solid #ffffff28;
+  box-shadow: -20px 0 80px #0009;
+  color: white;
+  animation: fp9-slide .35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* HEADER */
+
+.fp9-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 31px 27px 24px;
+  border-bottom: 1px solid #ffffff24;
+  flex-shrink: 0;
+}
+
+.fp9-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  color: #92eefc;
+}
+
+.fp9-header h2 {
+  margin: 13px 0 9px;
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -.05em;
+  font-size: clamp(30px, 5vw, 40px);
+}
+
+.fp9-header h2 span {
+  color: #8b5df6;
+}
+
+.fp9-header p {
+  margin: 0;
+  color: #a9adbd;
+  font-size: 12px;
+}
+
+.fp9-cerrar {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff36;
+  border-radius: 50%;
+  background: #ffffff0c;
+  color: white;
+  cursor: pointer;
+}
+
+.fp9-cerrar:hover {
+  background: #8b5df630;
+}
+
+/* CONTENIDO */
+
+.fp9-contenido {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px;
+  scrollbar-color: #553a84 transparent;
+}
+
+.fp9-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.fp9-producto {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  padding: 19px 0;
+  border-bottom: 1px solid #ffffff1c;
+}
+
+.fp9-producto:first-child {
+  padding-top: 0;
+}
+
+.fp9-foto {
+  width: 112px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #ffffff22;
+  background:
+    radial-gradient(circle at center, #4f357c33, transparent 70%),
+    #161829;
+  color: #88ecfc;
+  cursor: pointer;
+}
+
+.fp9-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  object-fit: contain;
+}
+
+.fp9-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.fp9-info small {
+  color: #92eefc;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.fp9-nombre {
+  margin: 9px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fp9-nombre:hover {
+  color: #86ecfc;
+}
+
+.fp9-info > strong {
+  font-size: 19px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.fp9-disponible,
+.fp9-agotado {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fp9-disponible {
+  color: #81e7ae;
+}
+
+.fp9-agotado {
+  color: #9ef0fd;
+}
+
+/* ACCIONES */
+
+.fp9-acciones {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.fp9-agregar {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid #8b5df6;
+  background: #8b5df6;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fp9-agregar:hover:not(:disabled) {
+  background: #6324f3;
+}
+
+.fp9-agregar:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.fp9-quitar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff32;
+  background: #ffffff08;
+  color: #a2f1fd;
+  cursor: pointer;
+}
+
+.fp9-quitar:hover {
+  background: #8b5df625;
+}
+
+/* ESTADO VACÍO */
+
+.fp9-vacio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 420px;
+  text-align: center;
+}
+
+.fp9-corazon-grande {
+  display: grid;
+  place-items: center;
+  width: 95px;
+  height: 95px;
+  margin-bottom: 22px;
+  border: 1px solid #53e4fb6e;
+  border-radius: 50%;
+  background: #8b5df613;
+  color: #6ce8fb;
+}
+
+.fp9-vacio h3 {
+  max-width: 310px;
+  margin: 0 0 12px;
+  font-family: var(--pn-display);
+  font-size: 29px;
+  font-weight: 400;
+}
+
+.fp9-vacio p {
+  max-width: 310px;
+  color: #a6aabb;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.fp9-explorar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 17px;
+  padding: 12px 19px;
+  border: 1px solid #8b5df6;
+  background: #8b5df6;
+  color: white;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+
+/* PIE */
+
+.tienda .fp9-pie,
+.fp9-pie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 17px;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #ffffff24;
+  background: #0e101c;
+  color: #a8acbc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.fp9-pie svg {
+  color: #86ecfc;
+}
+
+/* ANIMACIONES */
+
+@keyframes fp9-slide {
+  from {
+    transform: translateX(55px);
+    opacity: .5;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fp9-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* MÓVIL */
+
+@media (max-width: 550px) {
+  .fp9-header {
+    padding: 23px 18px;
+  }
+
+  .fp9-contenido {
+    padding: 19px;
+  }
+
+  .fp9-producto {
+    grid-template-columns: 87px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .fp9-foto {
+    width: 87px;
+    height: 118px;
+  }
+
+  .fp9-nombre {
+    font-size: 14px;
+  }
+
+  .fp9-info > strong {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp9-overlay,
+  .fp9-panel {
+    animation: none;
+  }
+}

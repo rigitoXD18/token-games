@@ -1,0 +1,510 @@
+/* ==========================================================
+   TOKEN GAMES — Componentes compartidos de la tienda
+   Avisos (pnav-) y anfitriones Nova / Bit (pnan-)
+   ========================================================== */
+
+/* ---------- Avisos ---------- */
+
+.pnav-region {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 3000;
+  display: grid;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.pnav-aviso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(151, 110, 247, 0.3);
+  background: rgba(10, 12, 22, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  color: #f1f4fd;
+  font-family: var(--pn-ui, system-ui, sans-serif);
+  pointer-events: auto;
+  animation: pnav-entrar 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pnav-aviso > svg { flex: none; }
+.pnav-exito > svg { color: #5be3a6; }
+.pnav-error { border-color: rgba(255, 125, 143, 0.45); }
+.pnav-error > svg { color: #ff7d8f; }
+.pnav-info > svg { color: #73e9fb; }
+
+.pnav-aviso-texto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pnav-aviso-texto strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pnav-aviso-texto span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #b9bdcd;
+  white-space: pre-line;
+}
+
+.pnav-aviso-accion {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #7944f5, #976ef7);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pnav-aviso-cerrar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #84889a;
+  cursor: pointer;
+}
+
+.pnav-aviso-cerrar:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+
+@keyframes pnav-entrar {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Confirmación ---------- */
+
+.pnav-velo {
+  position: fixed;
+  inset: 0;
+  z-index: 3100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 2, 5, 0.72);
+  backdrop-filter: blur(8px);
+  animation: pnav-aparecer 0.2s ease;
+}
+
+.pnav-dialogo {
+  width: min(440px, 100%);
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(151, 110, 247, 0.3);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(121, 68, 245, 0.14), transparent 70%),
+    linear-gradient(160deg, #0c0f20, #07080d);
+  box-shadow: 0 40px 120px -30px rgba(121, 68, 245, 0.4);
+  color: #f1f4fd;
+  font-family: var(--pn-ui, system-ui, sans-serif);
+  animation: pnav-entrar 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pnav-dialogo h2 {
+  margin: 0 0 10px;
+  font-family: var(--pn-display);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.pnav-dialogo p {
+  white-space: pre-line;
+  margin: 0;
+  color: #b9bdcd;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.pnav-dialogo-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.pnav-boton {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pnav-boton-principal {
+  background: linear-gradient(120deg, #7944f5, #976ef7);
+  color: #fff;
+  box-shadow: 0 12px 30px -14px rgba(121, 68, 245, 0.8);
+}
+
+.pnav-boton-peligro { background: #4f0cec; color: #fff; }
+
+.pnav-boton-fantasma {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f1f4fd;
+}
+
+.pnav-boton:focus-visible,
+.pnav-aviso button:focus-visible {
+  outline: 2px solid #73e9fb;
+  outline-offset: 3px;
+}
+
+@keyframes pnav-aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Anfitriones Nova y Bit ---------- */
+
+.pnan {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(151, 110, 247, 0.22);
+  background:
+    radial-gradient(70% 90% at 0% 50%, rgba(121, 68, 245, 0.12), transparent 70%),
+    rgba(10, 12, 22, 0.8);
+  color: #f1f4fd;
+  font-family: var(--pn-ui, system-ui, sans-serif);
+}
+
+.pnan-medallon {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(151, 110, 247, 0.75);
+  background: #07080f;
+  box-shadow: 0 0 0 5px rgba(7, 8, 15, 0.9), 0 0 30px rgba(121, 68, 245, 0.45);
+}
+
+.pnan-bit .pnan-medallon {
+  border-color: rgba(34, 211, 238, 0.8);
+}
+
+.pnan-burbuja {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pnan-firma {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #73e9fb;
+}
+
+.pnan-burbuja strong {
+  font-family: var(--pn-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.pnan-burbuja p {
+  margin: 0;
+  color: #b9bdcd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pnan-accion {
+  justify-self: start;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #f1f4fd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pnan-accion:hover { border-color: #73e9fb; color: #bcf5fd; }
+
+.pnan-compacto { padding: 14px; gap: 12px; }
+.pnan-compacto .pnan-medallon { width: 58px; height: 58px; }
+.pnan-compacto .pnan-burbuja strong { font-size: 17px; }
+
+@media (max-width: 520px) {
+  .pnav-region {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  .pnan {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pnan-accion { justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pnav-aviso, .pnav-dialogo, .pnav-velo { animation: none; }
+}
+
+/* ==========================================================
+   Ficha de producto: guías (pngp-) — fase 2
+   ========================================================== */
+
+.pngp {
+  display: grid;
+  gap: 14px;
+  margin: 4px 0 18px;
+}
+
+.pngp-pestanas {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pngp-pestanas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 0 auto;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #b9bdcd;
+  font-family: var(--pn-ui, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pngp-pestanas button:hover { color: #fff; }
+
+.pngp-pestanas button.activa {
+  background: linear-gradient(120deg, #7944f5, #976ef7);
+  color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(121, 68, 245, 0.9);
+}
+
+.pngp-pestanas button:focus-visible {
+  outline: 2px solid #73e9fb;
+  outline-offset: 2px;
+}
+
+.pngp-panel {
+  animation: pnav-entrar 0.3s ease both;
+}
+
+.pngp-descripcion {
+  margin: 0;
+  color: #d6d9e6;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.pngp-anfitrion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: #b9bdcd;
+  font-size: 13px;
+}
+
+.pngp-anfitrion img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(151, 110, 247, 0.75);
+  box-shadow: 0 0 14px rgba(121, 68, 245, 0.4);
+}
+
+.pngp-bit img { border-color: rgba(34, 211, 238, 0.85); }
+
+.pngp-anfitrion strong { color: #fff; }
+
+.pngp-lista {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pngp-lista li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  color: #d6d9e6;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pngp-lista li svg {
+  margin-top: 4px;
+  color: #73e9fb;
+}
+
+.pngp-nota {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(151, 110, 247, 0.35);
+  background: rgba(121, 68, 245, 0.05);
+  color: #b9bdcd;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Combo que incluye este producto */
+.pngp-combo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(151, 110, 247, 0.4);
+  background:
+    radial-gradient(80% 120% at 0% 50%, rgba(121, 68, 245, 0.16), transparent 70%),
+    rgba(10, 12, 22, 0.85);
+}
+
+.pngp-combo > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pngp-combo-etiqueta {
+  color: #73e9fb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pngp-combo strong {
+  font-family: var(--pn-display);
+  font-size: 19px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.pngp-combo small {
+  color: #b9bdcd;
+  font-size: 12px;
+}
+
+.pngp-combo button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pngp-combo button:hover { border-color: #73e9fb; }
+
+/* Sugerencia de combo dentro del carrito */
+.cp6-panel .pnan {
+  margin: 0 0 14px;
+  max-width: none;
+}
+
+@media (max-width: 520px) {
+  /* Sin iconos en móvil: las tres etiquetas caben completas. */
+  .pngp-pestanas button { flex: 1 1 auto; padding: 0 8px; font-size: 11px; }
+  .pngp-pestanas button svg { display: none; }
+  .pngp-combo { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pngp-panel { animation: none; }
+}
+
+/* ==========================================================
+   Con el carrito abierto, nada tapa «Confirmar pedido» (fase 3)
+   ========================================================== */
+
+/* Escritorio: el carrito ocupa la derecha → avisos a la izquierda. */
+body:has(.cp6-panel) .pnav-region {
+  right: auto;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+/* El botón flotante de WhatsApp no se superpone al carrito. */
+body:has(.cp6-panel) .pc-contacto-flotante {
+  display: none;
+}
+
+/* Móvil: el carrito ocupa toda la pantalla → avisos arriba. */
+@media (max-width: 720px) {
+  /* Bajo la cabecera del carrito: no tapa el botón de cerrar. */
+  body:has(.cp6-panel) .pnav-region {
+    top: calc(118px + env(safe-area-inset-top));
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+  }
+}
+
+/* «Añadido · Ver carrito» sobra con el carrito abierto. */
+body:has(.cp6-panel) .pnav-solo-fuera-carrito {
+  display: none;
+}

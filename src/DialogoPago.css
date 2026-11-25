@@ -1,0 +1,50 @@
+/* TOKEN GAMES — Diálogo de pago manual (panel → Pedidos) */
+
+.dpago-fondo {
+  position: fixed; inset: 0; z-index: 2600;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(2, 3, 7, 0.72); backdrop-filter: blur(4px);
+}
+.dpago-panel {
+  width: min(460px, 100%); max-height: 92vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 22px; border-radius: 18px;
+  background: var(--pn-panel, #0a0c16); color: var(--pn-texto, #f1f4fd);
+  border: 1px solid var(--pn-linea-rosa, rgba(151, 110, 247, 0.24));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.dpago-cabecera { display: flex; justify-content: space-between; align-items: center; }
+.dpago-cabecera h2 { margin: 0; font-size: 20px; }
+.dpago-cabecera button {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--pn-linea-2, rgba(255,255,255,.14)); background: transparent; color: inherit; cursor: pointer;
+}
+.dpago-resumen { margin: 0; color: var(--pn-texto-2, #b9bdcd); font-size: 14px; }
+.dpago-panel label { display: flex; flex-direction: column; gap: 6px; }
+.dpago-panel label span { font-size: 13px; font-weight: 700; color: var(--pn-texto-2, #b9bdcd); }
+.dpago-panel select,
+.dpago-panel input,
+.dpago-panel textarea {
+  width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 11px; font: inherit; font-size: 14px;
+  background: var(--pn-noche, #05050a); color: var(--pn-texto, #f1f4fd);
+  border: 1px solid var(--pn-linea-2, rgba(255,255,255,.14));
+}
+.dpago-panel textarea { resize: vertical; min-height: 72px; }
+.dpago-panel select:focus-visible,
+.dpago-panel input:focus-visible,
+.dpago-panel textarea:focus-visible { outline: 2px solid var(--pn-fucsia, #7944f5); outline-offset: 1px; }
+.dpago-nota { margin: 0; font-size: 12px; line-height: 1.5; color: var(--pn-texto-3, #84889a); }
+.dpago-alerta {
+  padding: 10px 12px; border-radius: 11px; color: var(--pn-aviso, #ffc879);
+  border: 1px solid rgba(255, 200, 121, 0.35); background: rgba(255, 200, 121, 0.06);
+}
+.dpago-error { margin: 0; color: var(--pn-error, #ff7d8f); font-size: 13px; }
+.dpago-acciones { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.dpago-acciones button {
+  min-height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 800; cursor: pointer; font-size: 13px;
+}
+.dpago-acciones button:disabled { opacity: 0.6; cursor: progress; }
+.dpago-secundario { background: transparent; color: inherit; border: 1px solid var(--pn-linea-2, rgba(255,255,255,.14)); }
+.dpago-primario { border: 0; color: #fff; background: var(--pn-grad-marca, #7944f5); }
+.dpago-peligro { background: #4f0cec; }
+.dpago-pie { color: var(--pn-texto-3, #84889a); font-size: 11px; text-align: right; }

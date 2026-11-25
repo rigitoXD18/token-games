@@ -1,0 +1,374 @@
+
+/* ==========================================
+   TOKEN GAMES PREMIUM V11
+   PANEL ADMINISTRATIVO DE PROMOCIONES
+========================================== */
+
+.ac11-panel {
+  padding: 30px;
+  color: #fff;
+  background: #0b0d16;
+  min-height: 100%;
+}
+
+.ac11-panel * {
+  box-sizing: border-box;
+}
+
+.ac11-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 29px;
+}
+
+.ac11-etiqueta {
+  color: #88ecfc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.ac11-encabezado h2 {
+  margin: 12px 0;
+  font-family: var(--pn-display);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 400;
+}
+
+.ac11-encabezado h2 span {
+  color: #8b5df6;
+}
+
+.ac11-encabezado p {
+  color: #a9acba;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ac11-encabezado-acciones,
+.ac11-form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ac11-principal,
+.ac11-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 10px 17px;
+  border: 1px solid #8b5df6;
+  background: #8b5df6;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ac11-secundario {
+  background: transparent;
+  border-color: #ffffff38;
+}
+
+.ac11-principal:disabled,
+.ac11-secundario:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.ac11-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.ac11-estadisticas > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #ffffff22;
+  background: linear-gradient(135deg, #14172c, #0e101c);
+}
+
+.ac11-estadisticas svg {
+  color: #78eafc;
+}
+
+.ac11-estadisticas small {
+  color: #afb4c8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .07em;
+}
+
+.ac11-estadisticas strong {
+  font-size: clamp(21px, 3vw, 31px);
+  overflow-wrap: anywhere;
+}
+
+.ac11-alerta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 13px 15px;
+  font-size: 12px;
+}
+
+.ac11-alerta.error {
+  background: #181f50;
+  color: #c2f5fd;
+  border: 1px solid #8f63f7;
+}
+
+.ac11-alerta.exito {
+  background: #103b2a;
+  color: #abefc9;
+  border: 1px solid #498865;
+}
+
+.ac11-formulario {
+  margin-bottom: 26px;
+  padding: 25px;
+  border: 1px solid #52e4fb69;
+  background: #111322;
+}
+
+.ac11-form-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.ac11-form-titulo h3 {
+  margin: 0;
+  font-family: var(--pn-display);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.ac11-form-titulo button {
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.ac11-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.ac11-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #baf4fd;
+  font-size: 12px;
+}
+
+.ac11-form-grid input,
+.ac11-form-grid select,
+.ac11-form-grid textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #ffffff38;
+  border-radius: 0;
+  outline: none;
+  background: #0b0d17;
+  color: white;
+  color-scheme: dark;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ac11-form-grid input:focus,
+.ac11-form-grid select:focus,
+.ac11-form-grid textarea:focus {
+  border-color: #58e5fb;
+}
+
+.ac11-form-grid .ac11-campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.ac11-form-grid .ac11-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.ac11-checkbox input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: #8b5df6;
+}
+
+.ac11-form-acciones {
+  justify-content: flex-end;
+  margin-top: 23px;
+}
+
+.ac11-listado {
+  overflow: hidden;
+  border: 1px solid #ffffff25;
+  background: #111323;
+}
+
+.ac11-listado-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 21px;
+  border-bottom: 1px solid #ffffff25;
+}
+
+.ac11-listado-titulo h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.ac11-listado-titulo span {
+  color: #a9adbd;
+  font-size: 12px;
+}
+
+.ac11-tabla-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ac11-tabla {
+  width: 100%;
+  min-width: 770px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ac11-tabla th {
+  padding: 15px;
+  background: #181b32;
+  color: #97effc;
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+
+.ac11-tabla td {
+  padding: 16px 15px;
+  border-top: 1px solid #ffffff1d;
+  color: #d3d6e4;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.ac11-tabla tbody tr:hover {
+  background: #ffffff07;
+}
+
+.ac11-tabla td:first-child strong,
+.ac11-tabla td:first-child small {
+  display: block;
+}
+
+.ac11-tabla td:first-child strong {
+  color: white;
+  font-size: 13px;
+}
+
+.ac11-tabla td:first-child small {
+  margin-top: 5px;
+  color: #9398ac;
+  font-size: 10px;
+}
+
+.ac11-estado {
+  display: inline-block;
+  padding: 7px 9px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ac11-estado.activo {
+  background: #174232;
+  color: #a1ebc5;
+}
+
+.ac11-estado.inactivo {
+  background: #242a52;
+  color: #c3f6fd;
+}
+
+.ac11-acciones {
+  display: flex;
+  gap: 7px;
+}
+
+.ac11-acciones button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: 8px 10px;
+  border: 1px solid #ffffff36;
+  background: transparent;
+  color: #9df0fc;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ac11-acciones button:hover {
+  border-color: #57e5fb;
+}
+
+.ac11-vacio {
+  padding: 28px;
+  color: #a9adbb;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .ac11-estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .ac11-panel {
+    padding: 15px;
+  }
+
+  .ac11-estadisticas {
+    gap: 9px;
+  }
+
+  .ac11-estadisticas > div {
+    padding: 14px;
+  }
+
+  .ac11-formulario {
+    padding: 16px;
+  }
+
+  .ac11-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ac11-listado-titulo {
+    padding: 15px;
+  }
+}

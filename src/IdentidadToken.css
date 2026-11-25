@@ -1,0 +1,1071 @@
+
+/* ==========================================
+   TOKEN GAMES V16
+   IDENTIDAD OFICIAL - NOVA Y BIT
+========================================== */
+
+.pm16-hero,
+.pm16-nosotros,
+.pm16-proposito,
+.pm16-compromiso {
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+.pm16-hero *,
+.pm16-nosotros *,
+.pm16-proposito *,
+.pm16-compromiso * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   PORTADA PRINCIPAL
+========================================== */
+
+.pm16-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+  align-items: center;
+  gap: 30px;
+
+  min-height: 680px;
+  padding: 72px clamp(24px, 5vw, 90px);
+
+  background:
+    radial-gradient(
+      ellipse at 80% 35%,
+      rgba(84, 16, 242, 0.17),
+      transparent 45%
+    ),
+    linear-gradient(
+      115deg,
+      #090a14 0%,
+      #090b18 52%,
+      #05050a 100%
+    );
+
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* ==========================================
+   CONTENIDO DE LA PORTADA
+========================================== */
+
+.pm16-contenido {
+  position: relative;
+  z-index: 4;
+  min-width: 0;
+}
+
+.pm16-eyebrow,
+.pm16-kicker {
+  color: #84ecfc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.pm16-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 27px;
+}
+
+.pm16-pulso {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #8e61f7;
+  box-shadow: 0 0 16px #8e61f7;
+}
+
+.pm16-titulo {
+  margin: 0 0 26px;
+  color: #ffffff;
+
+  font-family: var(--pn-ui);
+  font-size: clamp(38px, 4.45vw, 76px);
+  font-weight: 900;
+  line-height: 1.09;
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+
+.pm16-titulo em {
+  color: #9267f7;
+  font-style: normal;
+}
+
+.pm16-titulo > span {
+  color: #6de8fb;
+}
+
+.pm16-descripcion {
+  max-width: 465px;
+  margin: 0 0 15px;
+  color: #ccd1e4;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.pm16-personajes-intro {
+  max-width: 465px;
+  margin: 0 0 29px;
+  color: #abb1c7;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.pm16-personajes-intro strong {
+  color: #8eedfc;
+}
+
+/* BOTONES */
+
+.pm16-hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pm16-boton-principal,
+.pm16-boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 53px;
+  padding: 13px 21px;
+  border: 1px solid #8e61f7;
+
+  background: #8e61f7;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.pm16-boton-principal:hover {
+  background: #6b31f4;
+  transform: translateY(-2px);
+}
+
+.pm16-boton-secundario {
+  background: transparent;
+  border-color: #ffffff55;
+}
+
+.pm16-boton-secundario:hover {
+  background: #ffffff10;
+}
+
+/* BENEFICIOS */
+
+.pm16-hero-beneficios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-top: 30px;
+}
+
+.pm16-hero-beneficios span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #b8bdd0;
+  font-size: 11px;
+}
+
+.pm16-hero-beneficios svg {
+  color: #78eafc;
+}
+
+/* ==========================================
+   ESCENA DE NOVA Y BIT
+   SIN CÍRCULO GRANDE
+========================================== */
+
+.pm16-escena {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 575px;
+
+  display: grid;
+  place-items: center;
+
+  background:
+    radial-gradient(
+      circle at 25% 42%,
+      rgba(139, 93, 246, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 78% 39%,
+      rgba(131, 82, 246, 0.13),
+      transparent 35%
+    );
+
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* AURORA DE FONDO */
+
+.pm16-aurora {
+  position: absolute;
+  inset: 4% 0 9%;
+
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 28% 43%,
+      rgba(151, 110, 247, 0.18),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 75% 43%,
+      rgba(124, 72, 245, 0.20),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 50% 72%,
+      rgba(151, 110, 247, 0.10),
+      transparent 50%
+    );
+
+  filter: blur(30px);
+}
+
+/* NIEBLA SUAVE */
+
+.pm16-niebla {
+  position: absolute;
+  inset: 10% 2% 10%;
+
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent 12%,
+      rgba(141, 95, 247, 0.045) 29%,
+      transparent 48%
+    ),
+    linear-gradient(
+      250deg,
+      transparent 12%,
+      rgba(149, 107, 247, 0.06) 30%,
+      transparent 52%
+    );
+
+  filter: blur(19px);
+}
+
+/* PEQUEÑAS PARTÍCULAS */
+
+.pm16-particulas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  opacity: 0.65;
+
+  background:
+    radial-gradient(
+      circle at 19% 25%,
+      #9df0fc 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 72% 19%,
+      #57e5fb 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 46% 67%,
+      #b3f3fd 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 89% 54%,
+      #58e5fb 0 1px,
+      transparent 2px
+    );
+}
+
+/* ==========================================
+   MASCOTAS INTEGRADAS
+========================================== */
+
+.pm16-mascota {
+  position: absolute;
+  display: block;
+
+  width: 72%;
+  max-width: 440px;
+  height: auto;
+
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  mix-blend-mode: screen;
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 60% 64% at 50% 50%,
+    #000 47%,
+    rgba(0, 0, 0, 0.94) 66%,
+    transparent 98%
+  );
+
+  mask-image: radial-gradient(
+    ellipse 60% 64% at 50% 50%,
+    #000 47%,
+    rgba(0, 0, 0, 0.94) 66%,
+    transparent 98%
+  );
+
+  filter: drop-shadow(
+    0 18px 27px rgba(137, 91, 246, 0.18)
+  );
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.pm16-nova {
+  left: -7%;
+  top: 15%;
+  z-index: 2;
+  transform: rotate(-4deg);
+}
+
+.pm16-bit {
+  right: -8%;
+  top: 12%;
+  z-index: 3;
+  transform: rotate(4deg);
+}
+
+/* RESPLANDOR DEL SUELO */
+
+.pm16-luz-suelo {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+
+  left: 50%;
+  bottom: 30px;
+  width: 84%;
+  height: 105px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(133, 85, 246, 0.31),
+    rgba(133, 85, 246, 0.09) 45%,
+    transparent 77%
+  );
+
+  filter: blur(18px);
+}
+
+/* NOMBRES DE LOS PERSONAJES */
+
+.pm16-nombres {
+  position: absolute;
+  z-index: 5;
+
+  bottom: 4px;
+  left: 7%;
+  right: 7%;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 16px;
+
+  color: #90eefc;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* FIRMA LATERAL */
+
+.pm16-firma {
+  position: absolute;
+  z-index: 5;
+
+  right: 2px;
+  top: 29%;
+  writing-mode: vertical-rl;
+
+  color: #a6adcb;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* ==========================================
+   SECCIONES GENERALES
+========================================== */
+
+.pm16-nosotros,
+.pm16-proposito,
+.pm16-compromiso {
+  padding:
+    90px
+    clamp(24px, 5vw, 90px);
+}
+
+.pm16-nosotros {
+  background: #0a0c16;
+}
+
+.pm16-proposito {
+  background: #0f111f;
+}
+
+.pm16-compromiso {
+  background: #090b15;
+}
+
+.pm16-seccion-encabezado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.pm16-seccion-encabezado h2,
+.pm16-proposito h2,
+.pm16-compromiso h2 {
+  margin: 15px 0 0;
+
+  font-family: var(--pn-display);
+  font-size: clamp(35px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1.17;
+}
+
+.pm16-seccion-encabezado h2 span,
+.pm16-proposito h2 span,
+.pm16-compromiso h2 span {
+  color: #8f62f7;
+}
+
+.pm16-texto-encabezado p,
+.pm16-proposito-encabezado p,
+.pm16-compromiso-encabezado p {
+  color: #b0b5c7;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   TARJETAS DE NOVA Y BIT
+========================================== */
+
+.pm16-personajes-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pm16-personaje {
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid #ffffff20;
+  background: #121528;
+}
+
+.pm16-personaje-visual {
+  position: relative;
+  height: 350px;
+  display: grid;
+  place-items: center;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #392066,
+      #090c19 75%
+    );
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pm16-personaje-bit .pm16-personaje-visual {
+  background:
+    radial-gradient(
+      ellipse at center,
+      #141c51,
+      #090c19 75%
+    );
+}
+
+.pm16-personaje-brillo {
+  position: absolute;
+  inset: 8%;
+  z-index: 0;
+
+  background: radial-gradient(
+    ellipse,
+    #8e61f72f,
+    transparent 70%
+  );
+
+  filter: blur(25px);
+}
+
+.pm16-personaje-visual img {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  mix-blend-mode: screen;
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 66% at 50% 50%,
+    #000 55%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    ellipse 62% 66% at 50% 50%,
+    #000 55%,
+    transparent 100%
+  );
+}
+
+.pm16-personaje-numero {
+  position: absolute;
+  z-index: 2;
+
+  left: 20px;
+  bottom: 15px;
+
+  color: #8dedfc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.pm16-personaje-informacion {
+  padding: 28px;
+}
+
+.pm16-personaje-informacion h3 {
+  margin: 12px 0;
+  font-family: var(--pn-display);
+  font-size: 35px;
+  font-weight: 400;
+}
+
+.pm16-personaje-informacion p,
+.pm16-valores p,
+.pm16-compromisos-grid p,
+.pm16-ecuador p {
+  color: #b3b7c7;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.pm16-personaje-informacion > strong {
+  display: block;
+  margin-top: 20px;
+  color: #95eefc;
+  font-size: 11px;
+}
+
+/* ==========================================
+   MISIÓN, VISIÓN Y MOTIVACIÓN
+========================================== */
+
+.pm16-proposito-encabezado {
+  max-width: 790px;
+  margin-bottom: 36px;
+}
+
+.pm16-valores,
+.pm16-compromisos-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pm16-valores article,
+.pm16-compromisos-grid article {
+  min-width: 0;
+  padding: 27px;
+
+  border: 1px solid #ffffff22;
+
+  background:
+    linear-gradient(
+      145deg,
+      #171a31,
+      #0d0f1d
+    );
+}
+
+.pm16-icono {
+  width: 47px;
+  height: 47px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #8e61f74c;
+  background: #8e61f712;
+  color: #83ecfc;
+}
+
+.pm16-numero-valor {
+  display: block;
+  margin-top: 20px;
+
+  color: #8dedfc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pm16-valores h3,
+.pm16-compromisos-grid h3 {
+  margin: 17px 0 10px;
+  font-size: 19px;
+  color: #ffffff;
+}
+
+/* ==========================================
+   COMPROMISO
+========================================== */
+
+.pm16-compromiso-encabezado {
+  max-width: 790px;
+  margin-bottom: 37px;
+}
+
+.pm16-compromisos-grid article {
+  min-height: 210px;
+}
+
+/* ==========================================
+   ECUADOR Y CONTACTO
+========================================== */
+
+.pm16-ecuador {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+
+  gap: 30px;
+  margin-top: 39px;
+  padding: 36px;
+
+  border: 1px solid #4de3fa57;
+
+  background:
+    radial-gradient(
+      ellipse at right,
+      #3d2467,
+      transparent 65%
+    ),
+    #121527;
+}
+
+.pm16-ecuador-texto h3 {
+  font-family: var(--pn-display);
+  font-size: clamp(29px, 3vw, 41px);
+  line-height: 1.2;
+  font-weight: 400;
+
+  margin: 16px 0 22px;
+}
+
+.pm16-sellos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.pm16-sellos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 9px 12px;
+  border: 1px solid #ffffff38;
+
+  color: #d3d7e8;
+  font-size: 11px;
+}
+
+/* TARJETA DE CONTACTO */
+
+.pm16-contacto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+
+  padding: 28px;
+
+  background: #0c0e1bd9;
+  border: 1px solid #6ee8fb50;
+}
+
+.pm16-contacto-superior {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #83ecfc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pm16-contacto h3 {
+  margin: 20px 0 10px;
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.pm16-contacto h3 span {
+  color: #8e61f7;
+}
+
+.pm16-contacto-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 12px;
+
+  background: #8e61f7;
+  border: 1px solid #8e61f7;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pm16-contacto-whatsapp:hover {
+  background: #692ef4;
+}
+
+.pm16-contacto-correo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  min-height: 48px;
+  margin-top: 11px;
+  padding: 12px;
+
+  border: 1px solid #ffffff3f;
+
+  color: #a1f0fd;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+}
+
+.pm16-contacto-correo:hover {
+  background: #ffffff0c;
+}
+
+.pm16-contacto-ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 21px;
+
+  color: #9fa5bb;
+  font-size: 11px;
+}
+
+/* CORREO OFICIAL */
+
+.pm16-contacto-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-top: 18px;
+  padding: 21px 25px;
+
+  background: #121527;
+  border: 1px solid #ffffff22;
+}
+
+.pm16-contacto-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.pm16-contacto-footer > div > svg {
+  color: #78eafc;
+}
+
+.pm16-contacto-footer strong {
+  display: block;
+  font-size: 13px;
+}
+
+.pm16-contacto-footer span {
+  display: block;
+  margin-top: 5px;
+
+  color: #a7aec9;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pm16-contacto-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 17px;
+
+  color: #8feefc;
+  background: transparent;
+  border: 1px solid #6fe9fb70;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.pm16-contacto-footer button:hover {
+  background: #8e61f716;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .pm16-hero {
+    padding: 62px 28px;
+    gap: 12px;
+  }
+
+  .pm16-titulo {
+    font-size: clamp(34px, 4.5vw, 60px);
+    letter-spacing: -1px;
+  }
+
+  .pm16-escena {
+    height: 490px;
+  }
+
+  .pm16-mascota {
+    width: 84%;
+  }
+
+  .pm16-nova {
+    left: -16%;
+  }
+
+  .pm16-bit {
+    right: -16%;
+  }
+
+  .pm16-valores,
+  .pm16-compromisos-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - MÓVIL Y TABLET PEQUEÑA
+========================================== */
+
+@media (max-width: 760px) {
+  .pm16-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+
+    padding: 49px 22px 42px;
+    gap: 10px;
+  }
+
+  .pm16-titulo {
+    font-size: clamp(36px, 8vw, 60px);
+    white-space: normal;
+    line-height: 1.09;
+  }
+
+  .pm16-descripcion {
+    font-size: 14px;
+  }
+
+  .pm16-escena {
+    width: 100%;
+    max-width: 580px;
+    height: 420px;
+    margin: 12px auto 0;
+  }
+
+  .pm16-mascota {
+    width: 69%;
+  }
+
+  .pm16-nova {
+    left: -7%;
+    top: 11%;
+  }
+
+  .pm16-bit {
+    right: -7%;
+    top: 9%;
+  }
+
+  .pm16-firma {
+    display: none;
+  }
+
+  .pm16-nombres {
+    font-size: 12px;
+  }
+
+  .pm16-nosotros,
+  .pm16-proposito,
+  .pm16-compromiso {
+    padding: 60px 22px;
+  }
+
+  .pm16-seccion-encabezado,
+  .pm16-personajes-grid,
+  .pm16-valores,
+  .pm16-compromisos-grid,
+  .pm16-ecuador {
+    grid-template-columns: 1fr;
+  }
+
+  .pm16-seccion-encabezado {
+    gap: 10px;
+  }
+
+  .pm16-personaje-visual {
+    height: 300px;
+  }
+
+  .pm16-compromisos-grid article {
+    min-height: auto;
+  }
+
+  .pm16-ecuador {
+    padding: 23px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pm16-titulo {
+    font-size: 35px;
+  }
+
+  .pm16-escena {
+    height: 335px;
+  }
+
+  .pm16-mascota {
+    width: 75%;
+  }
+
+  .pm16-nova {
+    left: -13%;
+    top: 7%;
+  }
+
+  .pm16-bit {
+    right: -13%;
+    top: 5%;
+  }
+
+  .pm16-nombres {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .pm16-contacto {
+    padding: 18px;
+  }
+
+  .pm16-contacto h3 {
+    font-size: 27px;
+  }
+
+  .pm16-contacto-footer {
+    padding: 18px;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pm16-boton-principal,
+  .pm16-boton-secundario,
+  .pm16-contacto-whatsapp {
+    transition: none;
+  }
+}

@@ -1,0 +1,746 @@
+
+/* ==========================================
+   TOKEN GAMES PREMIUM V12
+   ADMINISTRADOR DE CATÁLOGOS PDF
+========================================== */
+
+.cat12-panel {
+  padding: 28px;
+  background: #0b0d16;
+  color: #fff;
+  min-height: 100%;
+}
+
+.cat12-panel * {
+  box-sizing: border-box;
+}
+
+.cat12-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.cat12-kicker {
+  color: #87ecfc;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.cat12-encabezado h2 {
+  font-family: var(--pn-display);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.cat12-encabezado h2 span {
+  color: #8b5df6;
+}
+
+.cat12-encabezado p,
+.cat12-configuracion > p {
+  max-width: 570px;
+  color: #a7abba;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.cat12-actualizar {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 10px 15px;
+  color: #fff;
+  background: #ffffff09;
+  border: 1px solid #ffffff35;
+  cursor: pointer;
+}
+
+.cat12-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.cat12-resumen article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  background: linear-gradient(135deg, #16192d, #0d0f1d);
+  border: 1px solid #ffffff23;
+  padding: 21px;
+}
+
+.cat12-resumen svg {
+  color: #7cebfc;
+}
+
+.cat12-resumen small {
+  font-size: 10px;
+  font-weight: 800;
+  color: #b5bbd2;
+  letter-spacing: 1px;
+}
+
+.cat12-resumen strong {
+  font-size: clamp(20px, 3vw, 29px);
+}
+
+.cat12-configuracion,
+.cat12-productos {
+  border: 1px solid #ffffff26;
+  background: #101323;
+  padding: 25px;
+  margin-bottom: 24px;
+}
+
+.cat12-configuracion h3,
+.cat12-productos h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.cat12-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 28px;
+  margin: 25px 0;
+}
+
+.cat12-controles > label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: #c2f5fd;
+}
+
+.cat12-controles select {
+  min-height: 45px;
+  min-width: 235px;
+  padding: 10px;
+  color: #fff;
+  background: #0a0c15;
+  border: 1px solid #ffffff35;
+  color-scheme: dark;
+}
+
+.cat12-controles .cat12-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 45px;
+  gap: 10px;
+}
+
+.cat12-checkbox input {
+  width: 19px;
+  height: 19px;
+  accent-color: #8b5df6;
+}
+
+.cat12-descargar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #8b5df6;
+  background: #8b5df6;
+  color: #fff;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: .7px;
+  cursor: pointer;
+}
+
+.cat12-descargar:hover:not(:disabled) {
+  background: #672bf4;
+}
+
+.cat12-descargar:disabled,
+.cat12-actualizar:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.cat12-nota,
+.cat12-total-info {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #9599a9;
+}
+
+.cat12-alerta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  margin: 17px 0;
+  font-size: 12px;
+}
+
+.cat12-alerta.error {
+  border: 1px solid #7944f5;
+  background: #1b2352;
+  color: #d7def8;
+}
+
+.cat12-alerta.exito {
+  border: 1px solid #3b8c67;
+  background: #11382b;
+  color: #aef5d1;
+}
+
+.cat12-productos-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.cat12-productos-titulo span {
+  font-size: 12px;
+  color: #9fa5bb;
+}
+
+.cat12-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.cat12-producto {
+  min-width: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #16192f;
+  border: 1px solid #ffffff1d;
+}
+
+.cat12-foto {
+  flex-shrink: 0;
+  width: 77px;
+  height: 97px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #222642;
+  color: #7febfc;
+}
+
+.cat12-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+}
+
+.cat12-info {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cat12-info small {
+  color: #8cedfc;
+  font-size: 10px;
+}
+
+.cat12-info strong {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.cat12-info b {
+  color: #fff;
+  font-size: 15px;
+}
+
+.cat12-info > span {
+  font-size: 10px;
+  color: #95e6b8;
+}
+
+.cat12-vacio {
+  color: #a6aaba;
+  padding: 30px;
+  text-align: center;
+}
+
+@media (max-width: 1050px) {
+  .cat12-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cat12-panel {
+    padding: 14px;
+  }
+
+  .cat12-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .cat12-configuracion,
+  .cat12-productos {
+    padding: 16px;
+  }
+
+  .cat12-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cat12-controles select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cat12-producto {
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   TOKEN GAMES V13
+   MEJORAS DEL GENERADOR DE CATÁLOGOS
+========================================== */
+
+.cat13-titulo-config {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.cat13-titulo-config h3 {
+  margin: 10px 0 5px;
+  font-family: var(--pn-display);
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.cat13-titulo-config p {
+  color: #a8acbb;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cat13-funciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 25px;
+}
+
+.cat13-funciones > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid #ffffff20;
+  background: #ffffff05;
+  color: #d2d6e7;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cat13-funciones svg {
+  color: #75e9fb;
+  flex-shrink: 0;
+}
+
+.cat13-filtro-imagen {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  color: #b9bfd6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cat13-filtro-imagen input {
+  width: 17px;
+  height: 17px;
+  accent-color: #8b5df6;
+}
+
+.cat12-info > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cat13-informacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-bottom: 22px;
+  padding: 17px;
+  border: 1px solid #ffffff22;
+  background: #0f1120;
+}
+
+.cat13-informacion > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a8acbd;
+  font-size: 11px;
+}
+
+.cat13-informacion svg {
+  color: #7aeafc;
+  flex-shrink: 0;
+}
+
+.cat13-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
+  color: #9fa5bd;
+  font-size: 11px;
+}
+
+.cat13-pie > div,
+.cat13-pie > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cat13-pie svg {
+  color: #74e9fb;
+}
+
+@media (max-width: 650px) {
+  .cat13-funciones {
+    grid-template-columns: 1fr;
+  }
+
+  .cat13-informacion {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cat13-pie {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================
+   CATÁLOGO PDF V14 — identidad, opciones y estados
+   (usa los tokens de src/estilos/token-tokens.css)
+   ========================================================== */
+
+.cat12-panel {
+  border-radius: var(--pn-r-lg, 20px);
+  border: 1px solid var(--pn-linea, rgba(255, 255, 255, 0.08));
+  background:
+    radial-gradient(60% 50% at 90% 0%, rgba(121, 68, 245, 0.12), transparent 70%),
+    #0b0d16;
+}
+
+.cat12-encabezado {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.cat12-encabezado h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+/* Logo original + Nova y Bit */
+.cat14-marca {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cat14-logo {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid rgba(151, 110, 247, 0.4);
+  box-shadow: 0 0 26px rgba(121, 68, 245, 0.35);
+}
+
+.cat14-mascotas {
+  display: flex;
+  margin-left: -10px;
+}
+
+.cat14-mascotas img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(151, 110, 247, 0.75);
+  background: #07080f;
+  box-shadow: 0 0 0 3px #0b0d16, 0 0 18px rgba(121, 68, 245, 0.45);
+}
+
+.cat14-mascotas img + img {
+  margin-left: -14px;
+}
+
+/* Categorías como chips con contador */
+.cat14-bloque {
+  margin: 22px 0 18px;
+}
+
+.cat14-etiqueta {
+  display: block;
+  margin-bottom: 10px;
+  color: #c2f5fd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cat14-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cat14-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: #d6dae9;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+
+.cat14-chips button span {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  text-align: center;
+}
+
+.cat14-chips button:hover:not(:disabled) {
+  border-color: #73e9fb;
+}
+
+.cat14-chips button.activo {
+  border-color: transparent;
+  background: linear-gradient(120deg, #7944f5, #976ef7);
+  color: #fff;
+  box-shadow: 0 10px 26px -12px rgba(121, 68, 245, 0.8);
+}
+
+.cat14-chips button.activo span {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.cat14-chips button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Interruptores de opciones */
+.cat14-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cat14-interruptor {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  color: #b9bdcd;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s;
+}
+
+.cat14-interruptor.activo {
+  border-color: rgba(151, 110, 247, 0.45);
+  background: rgba(121, 68, 245, 0.07);
+  color: #fff;
+}
+
+.cat14-interruptor input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.cat14-interruptor:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cat14-interruptor:has(input:focus-visible) {
+  outline: 2px solid #73e9fb;
+  outline-offset: 3px;
+}
+
+.cat14-pista {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.18s;
+}
+
+.cat14-pista::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s;
+}
+
+.cat14-interruptor.activo .cat14-pista {
+  background: linear-gradient(120deg, #7944f5, #976ef7);
+}
+
+.cat14-interruptor.activo .cat14-pista::after {
+  transform: translateX(16px);
+}
+
+.cat14-interruptor > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.cat14-interruptor strong {
+  font-size: 13px;
+}
+
+.cat14-interruptor small {
+  font-size: 11px;
+  color: #9599a9;
+}
+
+/* Estado del WhatsApp comercial */
+.cat14-whatsapp {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cat14-whatsapp svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.cat14-whatsapp.ok {
+  border: 1px solid rgba(91, 227, 166, 0.35);
+  background: rgba(15, 42, 34, 0.55);
+  color: #c7f5e1;
+}
+
+.cat14-whatsapp.pendiente {
+  border: 1px solid rgba(255, 200, 121, 0.35);
+  background: rgba(47, 34, 16, 0.55);
+  color: #ffe2b6;
+}
+
+.cat14-whatsapp code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+}
+
+/* Botón, carga y motivos */
+.cat12-descargar {
+  border-radius: 999px;
+  background: linear-gradient(120deg, #7944f5, #976ef7);
+  box-shadow: 0 16px 40px -18px rgba(121, 68, 245, 0.85);
+}
+
+.cat14-girando {
+  animation: cat14-giro 0.9s linear infinite;
+}
+
+@keyframes cat14-giro {
+  to { transform: rotate(360deg); }
+}
+
+.cat14-motivo {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #c6cad9;
+  font-size: 12px;
+}
+
+.cat14-agotado {
+  color: #ffc879 !important;
+}
+
+@media (max-width: 900px) {
+  .cat12-encabezado {
+    grid-template-columns: 1fr;
+  }
+
+  .cat14-opciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat14-girando {
+    animation-duration: 2.4s;
+  }
+}

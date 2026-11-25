@@ -1,0 +1,280 @@
+/* ==========================================================
+   TOKEN GAMES — Panel administrativo "Command Center"
+   ----------------------------------------------------------
+   Misma estructura y funciones del panel; solo cambia la piel:
+   barra lateral tipo consola, indicadores con marco HUD, tablas
+   con cabecera cian, botones con esquinas cortadas y tipografía
+   Chakra Petch. Se carga el último en AdminProtegido.jsx.
+   ========================================================== */
+
+.token-admin-layout,
+.admin-login-pagina,
+.pm14-admin-acceso {
+  --nx-cian: #22d3ee;
+  --nx-cian-suave: #67e8f9;
+  --nx-violeta: #8b5cf6;
+  --nx-lima: #a3e635;
+  --nx-borde: rgba(139, 92, 246, 0.24);
+  --nx-borde-cian: rgba(34, 211, 238, 0.45);
+  --nx-grad: linear-gradient(100deg, #22d3ee 0%, #8b5cf6 52%, #d946ef 100%);
+  --nx-corte: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --pn-fucsia-accion: #6d28d9;
+  --pn-grad-accion: linear-gradient(115deg, #6d28d9 0%, #5b21b6 55%, #4338ca 100%);
+  --pn-grad-accion-hover: linear-gradient(115deg, #7c3aed 0%, #6d28d9 55%, #4f46e5 100%);
+}
+
+/* ---------- Lienzo ---------- */
+
+.token-admin-layout .token-admin-principal {
+  background:
+    linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(70% 50% at 100% 0%, rgba(139, 92, 246, 0.16), transparent 70%),
+    #05060f !important;
+}
+
+/* ---------- Barra lateral ---------- */
+
+.token-admin-layout .token-sidebar {
+  background:
+    radial-gradient(120% 40% at 0% 0%, rgba(34, 211, 238, 0.1), transparent 70%),
+    linear-gradient(180deg, #0a0d22 0%, #05060f 100%) !important;
+  border-right: 1px solid transparent !important;
+  border-image: linear-gradient(180deg, #22d3ee, #8b5cf6 50%, transparent) 1;
+}
+
+.token-admin-layout .token-sidebar-logo strong {
+  font-family: var(--pn-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.token-admin-layout .token-sidebar-logo small,
+.token-admin-layout .token-sidebar-logo span {
+  color: var(--nx-cian-suave);
+}
+
+.token-admin-layout .token-nav-item {
+  border-radius: 4px !important;
+  font-family: var(--pn-display);
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+}
+
+.token-admin-layout .token-nav-item svg {
+  transition: color 0.2s ease, filter 0.2s ease;
+}
+
+.token-admin-layout .token-nav-item:hover svg {
+  color: var(--nx-cian);
+}
+
+.token-admin-layout .token-nav-item.activo {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.08) 60%, transparent) !important;
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.28) !important;
+  clip-path: var(--nx-corte);
+}
+
+.token-admin-layout .token-nav-item.activo::before {
+  background: var(--nx-cian) !important;
+  box-shadow: 0 0 12px var(--nx-cian) !important;
+}
+
+.token-admin-layout .token-nav-item.activo svg {
+  color: var(--nx-cian);
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7));
+}
+
+/* ---------- Barra superior ---------- */
+
+.token-admin-layout .token-admin-topbar {
+  background: rgba(5, 6, 15, 0.82) !important;
+  border-bottom: 1px solid transparent !important;
+  border-image: var(--nx-grad) 1;
+}
+
+.token-admin-layout .token-admin-topbar-titulo h1 {
+  font-family: var(--pn-display) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em !important;
+}
+
+.token-admin-layout .token-admin-topbar-titulo span,
+.token-admin-layout .token-admin-topbar-titulo small {
+  color: var(--nx-cian-suave);
+  letter-spacing: 0.22em;
+}
+
+.token-admin-layout .token-admin-usuario {
+  border-radius: 4px !important;
+  border: 1px solid var(--nx-borde-cian) !important;
+  background: rgba(34, 211, 238, 0.08) !important;
+  font-family: var(--pn-display);
+}
+
+.token-admin-layout .token-admin-usuario::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--nx-lima);
+  box-shadow: 0 0 8px var(--nx-lima);
+  vertical-align: middle;
+}
+
+/* ---------- Secciones y tarjetas ---------- */
+
+.token-admin-layout .admin-seccion {
+  position: relative;
+  border-radius: 6px !important;
+  border: 1px solid var(--nx-borde) !important;
+  background: linear-gradient(170deg, rgba(17, 22, 58, 0.85), rgba(8, 10, 24, 0.92)) !important;
+}
+
+.token-admin-layout .admin-seccion::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 96px;
+  height: 2px;
+  background: var(--nx-grad);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+.token-admin-layout :is(.admin-seccion h2, .admin-titulo h2, .admin-header h2) {
+  font-family: var(--pn-display) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.01em !important;
+}
+
+.token-admin-layout .admin-seccion h3 {
+  font-family: var(--pn-display) !important;
+  font-weight: 600 !important;
+}
+
+.token-admin-layout :is(.admin-indicador, .admin-metrica, .admin-tarjeta) {
+  position: relative;
+  border-radius: 4px !important;
+  border: 1px solid var(--nx-borde) !important;
+  background:
+    radial-gradient(90% 90% at 100% 0%, rgba(34, 211, 238, 0.1), transparent 60%),
+    #0b0e22 !important;
+  clip-path: var(--nx-corte);
+}
+
+.token-admin-layout :is(.admin-indicador, .admin-metrica):hover {
+  border-color: var(--nx-borde-cian) !important;
+}
+
+.token-admin-layout :is(.admin-indicador, .admin-metrica) strong {
+  font-family: var(--pn-display);
+  font-weight: 700;
+}
+
+.token-admin-layout :is(.admin-indicador, .admin-metrica) svg {
+  color: var(--nx-cian) !important;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.6));
+}
+
+/* ---------- Tablas ---------- */
+
+.token-admin-layout :is(.admin-tabla-contenedor, .admin-tabla) {
+  border-radius: 4px !important;
+  border-color: var(--nx-borde) !important;
+}
+
+.token-admin-layout table thead th,
+.token-admin-layout .admin-tabla th {
+  font-family: var(--pn-display);
+  color: var(--nx-cian-suave) !important;
+  background: rgba(34, 211, 238, 0.05) !important;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.25) !important;
+}
+
+.token-admin-layout table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.token-admin-layout table tbody tr:hover {
+  background: rgba(139, 92, 246, 0.08) !important;
+}
+
+/* ---------- Botones ---------- */
+
+.token-admin-layout :is(.admin-primario, .admin-seccion button[class*="primario"], .acb-btn-principal, .vm18-guardar):not(:disabled) {
+  border-radius: 0 !important;
+  clip-path: var(--nx-corte);
+  background: var(--pn-grad-accion) !important;
+  color: #fff !important;
+  font-family: var(--pn-display);
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.55), inset 0 -3px 0 rgba(34, 211, 238, 0.5) !important;
+}
+
+.token-admin-layout :is(.admin-primario, .acb-btn-principal, .vm18-guardar):not(:disabled):hover {
+  background: var(--pn-grad-accion-hover) !important;
+  filter: brightness(1.1);
+}
+
+/* ---------- Campos ---------- */
+
+.token-admin-layout :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  border-radius: 4px !important;
+}
+
+.token-admin-layout :is(input, select, textarea):focus {
+  border-color: var(--nx-cian) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18) !important;
+}
+
+/* ---------- Acceso (login) ---------- */
+
+.admin-login-pagina {
+  background:
+    linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(60% 60% at 30% 50%, rgba(139, 92, 246, 0.2), transparent 70%),
+    #05060f !important;
+}
+
+.admin-login-pagina .admin-login {
+  border-radius: 6px !important;
+  border: 1px solid var(--nx-borde) !important;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+.admin-login-pagina .admin-login h1 {
+  font-family: var(--pn-display) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+}
+
+.admin-login-pagina .token-login-ingresar {
+  border-radius: 0 !important;
+  clip-path: var(--nx-corte);
+  font-family: var(--pn-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-login-pagina input {
+  border-radius: 4px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-admin-layout * {
+    transition: none !important;
+  }
+}
+
+.token-admin-layout table thead,
+.token-admin-layout table thead tr {
+  background: #0d1130 !important;
+}

@@ -1,0 +1,54 @@
+/* TOKEN PREMIUM - importar DESPUES de Admin.css en AdminProtegido.jsx */
+:root { --pa-base:#080910; --pa-card:#111320; --pa-line:rgba(141, 237, 252, .19); --pa-accent:#7038f4; --pa-ink:#ebeefb; --pa-muted:#9fa5bb; }
+.token-admin-layout { background:var(--pa-base); font-family: var(--pn-ui); }
+.token-sidebar { width:260px;flex-basis:260px;background:linear-gradient(180deg,#0d1020 0%,#0c0e18 75%);border-right:1px solid var(--pa-line);padding:24px 15px; }
+.token-sidebar-logo { padding:7px 11px 24px;gap:15px; }
+.token-sidebar-logo img { width:52px;height:52px;border-radius:13px; }
+.token-sidebar-logo strong {font-size:17px;letter-spacing:1.4px}
+.token-sidebar-nav {gap:7px}
+.token-nav-item {min-height:48px;border-radius:12px;font-size:13px;font-weight:650;padding:12px 16px;transition:background .18s ease,transform .18s ease,color .18s ease}
+.token-nav-item:hover {background:rgba(94, 230, 251, .11);transform:translateX(2px)}
+.token-nav-item.activo {background:linear-gradient(105deg,#7843f5,#4708b4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 23px rgba(112, 56, 244, .16)}
+.token-admin-principal {background:radial-gradient(ellipse at 80% 0%,rgba(62, 22, 130, .08),transparent 42%),var(--pa-base)}
+.token-admin-topbar {background:rgba(13, 15, 29, .95);border-bottom:1px solid var(--pa-line);padding:16px clamp(18px,2vw,36px)}
+.token-admin-contenido {max-width:1700px;padding:clamp(18px,2vw,34px);gap:22px}
+.token-admin-topbar-titulo h1 {font-size:clamp(21px,2.2vw,27px);letter-spacing:-.5px}
+.admin-seccion {background:linear-gradient(145deg,#121526,#0d0f1c);border:1px solid var(--pa-line);box-shadow:0 12px 28px rgba(0,0,0,.11);border-radius:18px;padding:clamp(19px,2vw,31px);min-width:0}
+.admin-header {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.admin-header h1,.admin-header h2,.admin-titulo h2 {letter-spacing:-.5px}
+.admin-acciones-header {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admin-resumen {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.admin-indicador {background:linear-gradient(135deg,#191c32,#0f111e);border:1px solid var(--pa-line);border-radius:17px;padding:23px;min-width:0;box-shadow:0 10px 22px #0001}
+.admin-indicador strong {font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.6px;overflow-wrap:anywhere}
+.admin-titulo {align-items:center;gap:16px}
+.admin-busqueda {display:flex;align-items:center;gap:10px;min-width:0;max-width:420px;width:100%;background:#0c0e1a;border:1px solid #473961;border-radius:12px;padding:0 12px}
+.admin-busqueda input {width:100%;min-width:0;border:none!important;box-shadow:none!important;background:transparent!important;padding:13px 5px!important}
+.admin-primario {border-radius:12px;min-height:44px;box-shadow:0 6px 15px rgba(112, 56, 244, .15);transition:transform .18s,filter .18s}
+.admin-primario:hover:not(:disabled) {filter:brightness(1.1);transform:translateY(-1px)}
+.admin-tabla-contenedor {border:1px solid var(--pa-line);background:#0d0f1c;border-radius:13px;overscroll-behavior-x:contain}
+.admin-tabla th {background:#402471;padding:17px 15px;font-size:12px;letter-spacing:.15px}
+.admin-tabla td {padding:15px;border-bottom:1px solid var(--pa-line)}
+.admin-tabla tbody tr:hover {background:rgba(146, 102, 247, .09)}
+.admin-tabla td button {border-radius:9px}
+.admin-tabla td button:not(.admin-primario):focus-visible,.admin-primario:focus-visible,.token-nav-item:focus-visible {outline:2px solid #91eefc;outline-offset:3px}
+.admin-formulario .admin-campos,.admin-campos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.admin-formulario label {display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:13px}
+.admin-formulario input,.admin-formulario select,.admin-formulario textarea {width:100%;min-width:0;border-radius:11px;min-height:44px}
+.admin-campo-imagen {min-width:0}
+.admin-imagen-preview {max-width:100%;border-radius:14px;object-fit:contain}
+.admin-aviso {border-radius:12px}
+/* Modal: anchored with safe, fluid scrolling. */
+.detalle-overlay {position:fixed;inset:0;z-index:2500;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:clamp(12px,4vh,35px) 16px;background:rgba(2, 3, 8, .83);backdrop-filter:blur(7px)}
+.detalle-modal {width:min(100%,850px);max-width:850px;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;overflow-x:hidden;padding:clamp(18px,3vw,32px);background:linear-gradient(155deg,#131629,#0b0d17);border:1px solid #583692;border-radius:22px;box-shadow:0 35px 110px #000b;color:#fff;scrollbar-color:#500ced #131628;scrollbar-width:thin}
+.detalle-encabezado {position:sticky;top:-32px;z-index:5;background:#131628;padding:12px 0 18px;border-bottom:1px solid var(--pa-line)}
+.detalle-encabezado button {border-radius:11px;transition:background .2s}
+.detalle-encabezado button:hover {background:#432870}
+.detalle-datos {gap:11px}
+.detalle-datos p {padding:15px;border:1px solid var(--pa-line);border-radius:11px;background:#141728;line-height:1.5}
+.detalle-tabla-contenedor {overflow-x:auto;max-width:100%}
+.detalle-total {background:linear-gradient(95deg,#171c40,#14172b);border-radius:14px;padding:21px}
+.detalle-whatsapp {width:100%;min-height:48px;border-radius:12px;transition:filter .2s}
+.detalle-whatsapp:hover {filter:brightness(1.13)}
+@media(max-width:1200px){.admin-resumen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.token-sidebar{width:260px;flex-basis:260px}.admin-campos,.admin-formulario .admin-campos{grid-template-columns:1fr}.detalle-overlay{padding:10px}.detalle-modal{max-height:calc(100dvh - 20px)!important;border-radius:17px}}
+@media(max-width:540px){.admin-resumen{grid-template-columns:1fr}.detalle-datos{grid-template-columns:1fr}.detalle-total{flex-direction:column;align-items:flex-start}}

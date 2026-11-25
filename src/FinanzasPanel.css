@@ -1,0 +1,195 @@
+
+/* ========================================
+   TOKEN GAMES
+   CENTRO FINANCIERO
+======================================== */
+
+.token-finanzas {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  color: #ffffff;
+}
+
+/* ENCABEZADO */
+
+.token-finanzas-encabezado {
+  padding: 27px;
+  border: 1px solid #4b366f;
+  border-radius: 18px;
+  background: linear-gradient(
+    115deg,
+    #131836,
+    #0c0e1c 65%,
+    #090b14
+  );
+}
+
+.token-finanzas-marca {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.token-finanzas-icono {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #7944f5;
+  color: #ffffff;
+  box-shadow: 0 7px 25px #7944f533;
+}
+
+.token-finanzas-marca span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #92eefc;
+}
+
+.token-finanzas-marca h2 {
+  margin: 6px 0;
+  color: white;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+}
+
+.token-finanzas-marca p {
+  margin: 0;
+  color: #b7bdd3;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* PESTAÑAS */
+
+.token-finanzas-pestanas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid #3f2f5b;
+  border-radius: 15px;
+  background: #0f1120;
+}
+
+.token-finanzas-pestana {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 55px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #adb4d0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.token-finanzas-pestana:hover {
+  background: #1f264f;
+  color: #ffffff;
+}
+
+.token-finanzas-pestana.activa {
+  background: linear-gradient(
+    110deg,
+    #7944f5,
+    #4a0db3
+  );
+  color: #ffffff;
+  box-shadow: 0 4px 17px #7944f528;
+}
+
+.token-finanzas-pestana:focus-visible {
+  outline: 2px solid #98effc;
+  outline-offset: 3px;
+}
+
+/* CONTENIDO */
+
+.token-finanzas-contenido {
+  width: 100%;
+  min-width: 0;
+  animation: token-aparecer 0.22s ease;
+}
+
+.token-finanzas-contenido > * {
+  margin-bottom: 24px;
+}
+
+.token-finanzas-contenido > *:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes token-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 900px) {
+  .token-finanzas-pestanas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .token-finanzas-encabezado {
+    padding: 20px;
+  }
+
+  .token-finanzas-marca {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .token-finanzas-icono {
+    width: 45px;
+    height: 45px;
+  }
+
+  .token-finanzas-pestanas {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .token-finanzas-pestana {
+    flex-direction: column;
+    gap: 6px;
+    min-height: 65px;
+    font-size: 11px;
+    text-align: center;
+  }
+}
+
+@media (min-width: 901px) {
+  .token-finanzas-pestanas {
+    grid-template-columns: repeat(
+      5,
+      minmax(0, 1fr)
+    );
+  }
+}

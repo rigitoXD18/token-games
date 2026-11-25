@@ -1,0 +1,261 @@
+/* ==========================================================
+   TOKEN GAMES 2.0 — HOME (fase 1)
+   Portada viva, franja de envío, categorías, Manifiesto y
+   entradas al desplazarse. Usa los tokens de token-tokens.css.
+   Selectores con "main" para prevalecer sobre las capas previas.
+   ========================================================== */
+
+/* ---------- 1. Portada: el neón se enciende y Nova y Bit siguen al puntero ---------- */
+
+.tienda main .pm16-titulo {
+  animation: pn-titulo-entra 0.9s var(--pn-curva) both;
+}
+
+.tienda main .pm16-descripcion,
+.tienda main .pm16-personajes-intro {
+  animation: pn-subir 0.8s var(--pn-curva) 0.25s both;
+}
+
+.tienda main .pm16-hero-acciones,
+.tienda main .pm16-hero-beneficios {
+  animation: pn-subir 0.8s var(--pn-curva) 0.42s both;
+}
+
+.tienda main .pm16-mascota {
+  translate: calc(var(--pn-mx, 0) * 18px) calc(var(--pn-my, 0) * 12px);
+  transition: translate 0.6s var(--pn-curva);
+  animation: pn-neon-enciende 1.8s ease-out both;
+}
+
+.tienda main .pm16-bit {
+  translate: calc(var(--pn-mx, 0) * -14px) calc(var(--pn-my, 0) * -10px);
+  animation-delay: 0.35s;
+}
+
+@keyframes pn-titulo-entra {
+  from { opacity: 0; transform: translateY(22px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 -10% 0); }
+}
+
+@keyframes pn-subir {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* El aro de neón de la ilustración parpadea y se enciende. */
+@keyframes pn-neon-enciende {
+  0% { opacity: 0; filter: brightness(0.25) saturate(0.4); }
+  18% { opacity: 1; filter: brightness(1.35) saturate(1.2); }
+  26% { filter: brightness(0.55) saturate(0.7); }
+  38% { filter: brightness(1.25) saturate(1.15); }
+  100% { opacity: 1; filter: none; }
+}
+
+/* ---------- 2. Envío gratis: de tarjeta grande a franja fina ---------- */
+
+.tienda main .pc-envio-nacional {
+  max-width: none;
+  margin: 0 var(--pn-gutter) var(--pn-e-5);
+  padding: 16px clamp(18px, 3vw, 32px);
+  border-radius: var(--pn-r-lg);
+  border-color: var(--pn-linea-rosa);
+  text-align: left;
+}
+
+.tienda main .pc-envio-nacional-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.tienda main .pc-envio-nacional-kicker,
+.tienda main .pc-envio-nacional-copy {
+  display: none;
+}
+
+.tienda main .pc-envio-nacional h2 {
+  flex: 1 1 320px;
+  max-width: none;
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.25;
+}
+
+.tienda main .pc-envio-nacional-destacado {
+  margin: 0;
+  justify-content: flex-start;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.tienda main .pc-envio-nacional-umbral {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  background: var(--pn-grad-marca);
+}
+
+.tienda main .pc-envio-nacional-progreso {
+  flex-basis: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.tienda main .pc-envio-nacional-accion {
+  margin: 0;
+  min-height: 42px;
+  border-radius: var(--pn-r-pill);
+}
+
+/* ---------- 3. Categorías: carrusel deslizable en móvil ---------- */
+
+@media (max-width: 750px) {
+  .tienda main .nx-categorias-grid-premium {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(-1 * var(--pn-gutter));
+    padding: 4px var(--pn-gutter) 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pn-gutter);
+    scrollbar-width: none;
+  }
+
+  .tienda main .nx-categorias-grid-premium::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tienda main .nx-categorias-grid-premium > * {
+    flex: 0 0 min(76%, 300px);
+    min-height: 240px;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- 4. Manifiesto TOKEN GAMES (Nosotros · Propósito · Compromiso) ---------- */
+
+.tienda .pn-manifiesto {
+  position: relative;
+  padding-top: var(--pn-e-7);
+  /* Mismo tono que las secciones (#0a0c16…#0f111f): sin corte visible. */
+  background: linear-gradient(180deg, var(--pn-noche) 0%, #0a0c16 var(--pn-e-7));
+}
+
+.tienda .pn-manifiesto-pestanas {
+  position: sticky;
+  top: 96px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--pn-gutter));
+  margin: 0 auto var(--pn-e-2);
+  padding: 6px;
+  border-radius: var(--pn-r-pill);
+  border: 1px solid var(--pn-linea);
+  background: rgba(6, 7, 12, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tienda .pn-manifiesto-pestanas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px 0 6px;
+  border: 0;
+  border-radius: var(--pn-r-pill);
+  background: transparent;
+  color: var(--pn-texto-2);
+  font-family: var(--pn-ui);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--pn-medio), color var(--pn-medio);
+}
+
+.tienda .pn-manifiesto-pestanas img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--pn-linea-rosa);
+}
+
+.tienda .pn-manifiesto-pestanas button:hover {
+  color: var(--pn-texto);
+}
+
+.tienda .pn-manifiesto-pestanas button.activa {
+  background: var(--pn-grad-marca);
+  color: #fff;
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.tienda .pn-manifiesto-pestanas button.activa img {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.tienda .pn-manifiesto > section {
+  animation: pn-subir 0.5s var(--pn-curva) both;
+}
+
+/* ---------- 5. Entradas suaves al desplazarse ---------- */
+
+.tienda .pn-revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--pn-curva), transform 0.8s var(--pn-curva);
+}
+
+.tienda .pn-revelar.pn-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Responsive y movimiento reducido ---------- */
+
+@media (max-width: 650px) {
+  .tienda .pn-manifiesto-pestanas {
+    top: 80px;
+    justify-content: flex-start;
+  }
+
+  .tienda .pn-manifiesto-pestanas button {
+    padding-right: 14px;
+    font-size: 12px;
+  }
+
+  .tienda main .pc-envio-nacional h2 {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tienda main .pm16-titulo,
+  .tienda main .pm16-descripcion,
+  .tienda main .pm16-personajes-intro,
+  .tienda main .pm16-hero-acciones,
+  .tienda main .pm16-hero-beneficios,
+  .tienda main .pm16-mascota,
+  .tienda .pn-manifiesto > section {
+    animation: none;
+  }
+
+  .tienda main .pm16-mascota {
+    translate: none;
+  }
+
+  .tienda .pn-revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

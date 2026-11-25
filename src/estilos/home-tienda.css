@@ -1,0 +1,769 @@
+/* ==========================================================
+   TOKEN GAMES — NUEVA PORTADA DE TIENDA
+   Hero con escena de juegos, plataformas, destacados,
+   categorías y "así se juega". Usa los tokens de token-tokens.css.
+   ========================================================== */
+
+.ht-home {
+  --ht-neon-1: #73e9fb;
+  --ht-neon-2: #9368f7;
+  --ht-neon-3: #5be3a6;
+  --ht-fuego: #ffc879;
+  --ht-tarjeta: rgba(14, 18, 46, 0.72);
+  --ht-borde: rgba(147, 104, 247, 0.28);
+  color: var(--pn-texto);
+  font-family: var(--pn-ui);
+  display: block;
+  padding-bottom: 24px;
+}
+
+.ht-home *,
+.ht-home *::before,
+.ht-home *::after {
+  box-sizing: border-box;
+}
+
+.ht-home h1,
+.ht-home h2,
+.ht-home h3 {
+  font-family: var(--pn-display);
+  letter-spacing: 0.01em;
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* ---------- Portada ---------- */
+
+.ht-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  min-height: min(82vh, 640px);
+  padding: clamp(40px, 7vw, 84px) clamp(16px, 5vw, 64px);
+  isolation: isolate;
+}
+
+.ht-hero-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 85% 10%, rgba(147, 104, 247, 0.35), transparent 70%),
+    radial-gradient(50% 50% at 5% 95%, rgba(115, 233, 251, 0.2), transparent 70%),
+    linear-gradient(180deg, #070a1c 0%, #05050a 100%);
+}
+
+.ht-cuadricula {
+  position: absolute;
+  inset: -40% -10% auto;
+  height: 140%;
+  background-image:
+    linear-gradient(rgba(115, 233, 251, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(115, 233, 251, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(600px) rotateX(58deg);
+  transform-origin: top;
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  animation: ht-cuadricula-mueve 14s linear infinite;
+}
+
+.ht-orbe {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: ht-flota 9s ease-in-out infinite;
+}
+
+.ht-orbe-1 {
+  width: 380px;
+  height: 380px;
+  right: -80px;
+  top: -60px;
+  background: var(--ht-neon-2);
+}
+
+.ht-orbe-2 {
+  width: 320px;
+  height: 320px;
+  left: -90px;
+  bottom: -90px;
+  background: var(--ht-neon-1);
+  animation-delay: -4s;
+}
+
+.ht-hero-texto {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.ht-chip-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(255, 200, 121, 0.45);
+  color: var(--ht-fuego);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ht-hero h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.4rem);
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.ht-hero-neon {
+  display: inline-block;
+  background: linear-gradient(100deg, var(--ht-neon-1), var(--ht-neon-2) 55%, var(--ht-neon-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgba(115, 233, 251, 0.35);
+  background-size: 200% 100%;
+  animation: ht-brillo 6s ease-in-out infinite;
+}
+
+.ht-hero-copia {
+  max-width: 54ch;
+  color: #c9cfe6;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ht-hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ht-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ht-btn:focus-visible,
+.ht-juego-imagen:focus-visible,
+.ht-categoria:focus-visible,
+.ht-plataforma:focus-visible,
+.ht-enlace:focus-visible,
+.ht-btn-carrito:focus-visible {
+  outline: 3px solid var(--pn-rosa);
+  outline-offset: 3px;
+}
+
+.ht-btn-primario {
+  background: var(--pn-grad-marca);
+  color: #05050a;
+  box-shadow: 0 10px 30px rgba(115, 233, 251, 0.28);
+}
+
+.ht-btn-primario:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(115, 233, 251, 0.4);
+}
+
+.ht-btn-secundario {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--pn-texto);
+  border-color: var(--ht-borde);
+}
+
+.ht-btn-secundario:hover {
+  background: rgba(147, 104, 247, 0.18);
+  transform: translateY(-2px);
+}
+
+.ht-hero-confianza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  color: #aeb6d6;
+  font-size: 0.92rem;
+}
+
+.ht-hero-confianza li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ht-hero-confianza svg {
+  color: var(--ht-neon-3);
+}
+
+/* Escena con tarjetas de juegos */
+
+.ht-hero-escena {
+  position: relative;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+}
+
+.ht-hero-carta {
+  position: absolute;
+  margin: 0;
+  width: min(62%, 290px);
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ht-tarjeta);
+  border: 1px solid var(--ht-borde);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 50px rgba(147, 104, 247, 0.25);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: ht-flota 7s ease-in-out infinite;
+}
+
+.ht-hero-carta img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ht-hero-carta figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 2px;
+  padding: 36px 16px 14px;
+  background: linear-gradient(to top, rgba(5, 5, 10, 0.95), transparent);
+}
+
+.ht-hero-carta figcaption span {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ht-neon-1);
+  font-weight: 700;
+}
+
+.ht-hero-carta figcaption strong {
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.ht-carta-1 {
+  transform: translate(-42%, 4%) rotate(-8deg);
+  z-index: 1;
+}
+
+.ht-carta-2 {
+  transform: translate(6%, -6%) rotate(6deg);
+  z-index: 3;
+  animation-delay: -2.5s;
+  width: min(66%, 310px);
+}
+
+.ht-carta-3 {
+  transform: translate(-14%, 30%) rotate(-2deg);
+  z-index: 2;
+  animation-delay: -4.5s;
+  width: min(48%, 220px);
+}
+
+.ht-hero-vacio {
+  color: var(--ht-neon-1);
+  opacity: 0.6;
+}
+
+.ht-hero-insignia {
+  position: absolute;
+  top: 6%;
+  right: 0;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(10, 12, 22, 0.85);
+  border: 1px solid rgba(255, 200, 121, 0.4);
+  color: var(--ht-fuego);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  font-size: 0.85rem;
+}
+
+.ht-hero-insignia strong {
+  font-family: var(--pn-display);
+  font-size: 1.3rem;
+  color: #fff;
+  margin-right: 4px;
+}
+
+/* ---------- Plataformas ---------- */
+
+.ht-plataformas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px clamp(16px, 5vw, 64px);
+  border-block: 1px solid var(--pn-linea);
+  background: rgba(10, 12, 22, 0.6);
+}
+
+.ht-plataforma {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--pn-texto);
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ht-borde);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ht-plataforma:hover {
+  background: var(--pn-grad-marca);
+  color: #05050a;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+/* ---------- Secciones ---------- */
+
+.ht-seccion {
+  padding: clamp(40px, 6vw, 72px) clamp(16px, 5vw, 64px) 0;
+}
+
+.ht-seccion-cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.ht-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ht-neon-1);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ht-seccion-cabecera h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin-top: 8px;
+}
+
+.ht-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: var(--ht-neon-1);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 2px;
+}
+
+.ht-enlace:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Destacados ---------- */
+
+.ht-carrusel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(230px, 260px);
+  gap: 18px;
+  overflow-x: auto;
+  padding: 6px 4px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ht-neon-2) transparent;
+}
+
+.ht-juego {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--pn-grad-panel);
+  border: 1px solid var(--ht-borde);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ht-juego:hover {
+  transform: translateY(-6px);
+  border-color: rgba(115, 233, 251, 0.5);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(115, 233, 251, 0.15);
+}
+
+.ht-juego-imagen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: radial-gradient(80% 70% at 50% 0%, rgba(147, 104, 247, 0.35), #0a0c16 70%);
+  color: var(--ht-neon-1);
+  overflow: hidden;
+}
+
+.ht-juego-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.ht-juego:hover .ht-juego-imagen img {
+  transform: scale(1.06);
+}
+
+.ht-juego-estado {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(91, 227, 166, 0.16);
+  border: 1px solid rgba(91, 227, 166, 0.5);
+  color: var(--pn-exito);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ht-juego-estado.agotado {
+  background: rgba(255, 125, 143, 0.15);
+  border-color: rgba(255, 125, 143, 0.5);
+  color: var(--pn-error);
+}
+
+.ht-juego-cuerpo {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  flex: 1;
+}
+
+.ht-juego-categoria {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ht-neon-2);
+}
+
+.ht-juego-cuerpo h3 {
+  font-size: 1.02rem;
+  font-family: var(--pn-ui);
+  font-weight: 700;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ht-juego-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.ht-precio {
+  font-family: var(--pn-display);
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.ht-btn-carrito {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--pn-grad-marca);
+  color: #05050a;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ht-btn-carrito:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(115, 233, 251, 0.3);
+}
+
+.ht-btn-carrito:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: #7d86a8;
+  cursor: not-allowed;
+}
+
+/* ---------- Categorías ---------- */
+
+.ht-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.ht-categoria {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  font: inherit;
+  color: var(--pn-texto);
+  min-height: 230px;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--ht-borde);
+  background:
+    radial-gradient(90% 70% at 100% 0%, var(--ht-glow, rgba(147, 104, 247, 0.4)), transparent 65%),
+    var(--pn-grad-panel);
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ht-categoria:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+}
+
+.ht-categoria.cat-videojuegos { --ht-glow: rgba(147, 104, 247, 0.55); }
+.ht-categoria.cat-consolas { --ht-glow: rgba(115, 233, 251, 0.45); }
+.ht-categoria.cat-streaming { --ht-glow: rgba(248, 113, 113, 0.45); }
+.ht-categoria.cat-gift-cards { --ht-glow: rgba(91, 227, 166, 0.42); }
+.ht-categoria.cat-accesorios { --ht-glow: rgba(255, 200, 121, 0.42); }
+
+.ht-categoria-icono {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ht-categoria-texto {
+  display: grid;
+  gap: 6px;
+}
+
+.ht-categoria-texto strong {
+  font-family: var(--pn-display);
+  font-size: 1.4rem;
+}
+
+.ht-categoria-texto span {
+  color: #b9c1de;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.ht-categoria-pie {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ht-neon-1);
+}
+
+/* ---------- Cómo funciona ---------- */
+
+.ht-pasos {
+  margin: clamp(40px, 6vw, 72px) clamp(16px, 5vw, 64px) 0;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(147, 104, 247, 0.2), rgba(115, 233, 251, 0.08)), #0a0c16;
+  border: 1px solid var(--ht-borde);
+}
+
+.ht-pasos-titulo {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.ht-pasos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  counter-reset: paso;
+}
+
+.ht-paso {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.ht-paso-numero {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--pn-grad-marca);
+  color: #05050a;
+  font-family: var(--pn-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow: 0 8px 20px rgba(115, 233, 251, 0.25);
+}
+
+.ht-paso strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.ht-paso p {
+  margin: 0;
+  color: #b9c1de;
+  line-height: 1.55;
+  font-size: 0.94rem;
+}
+
+.ht-pasos-garantias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 26px;
+  color: #cfd6f0;
+  font-size: 0.92rem;
+}
+
+.ht-pasos-garantias span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ht-pasos-garantias svg {
+  color: var(--ht-neon-3);
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes ht-flota {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+@keyframes ht-brillo {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes ht-cuadricula-mueve {
+  from { background-position: 0 0; }
+  to { background-position: 0 56px; }
+}
+
+/* ---------- Adaptación ---------- */
+
+@media (max-width: 900px) {
+  .ht-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    text-align: left;
+  }
+
+  .ht-hero-escena {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ht-hero-escena {
+    min-height: 300px;
+  }
+
+  .ht-hero-carta {
+    width: min(58%, 200px);
+  }
+
+  .ht-hero-insignia {
+    right: auto;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    font-size: 0.78rem;
+  }
+
+  .ht-hero-acciones .ht-btn {
+    flex: 1 1 100%;
+  }
+
+  .ht-carrusel {
+    grid-auto-columns: 76%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-home *,
+  .ht-home *::before,
+  .ht-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

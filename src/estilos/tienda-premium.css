@@ -1,0 +1,640 @@
+/* ==========================================================
+   TOKEN GAMES — Refinamiento visual de la TIENDA PÚBLICA
+   ----------------------------------------------------------
+   Capa final sobre App.css, IdentidadToken.css y demás.
+   Todo va acotado con .tienda (o con las clases propias de los
+   modales) para no afectar al panel administrativo.
+   No cambia estructura ni lógica: solo presentación.
+   ========================================================== */
+
+/* ---------- 1. Base tipográfica y de color ---------- */
+
+.tienda {
+  font-family: var(--pn-ui);
+  background: var(--pn-noche);
+  color: var(--pn-texto);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tienda ::selection {
+  background: rgba(121, 68, 245, 0.55);
+  color: #fff;
+}
+
+.tienda :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--pn-rosa);
+  outline-offset: 3px;
+}
+
+/* ---------- 2. Barra superior: de fucsia sólido a línea editorial ---------- */
+
+.tienda .barra-superior {
+  position: relative;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #06070e 0%, #0b102d 50%, #06070e 100%);
+  color: var(--pn-rosa-polvo);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.tienda .barra-superior::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(121, 68, 245, 0.7), transparent);
+}
+
+/* ---------- 3. Cabecera de cristal ---------- */
+
+.tienda .cabecera {
+  background: rgba(5, 5, 10, 0.74);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--pn-linea);
+}
+
+.tienda .cabecera .nav a {
+  position: relative;
+  font-family: var(--pn-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--pn-texto-2);
+  transition: color var(--pn-medio) var(--pn-curva);
+}
+
+.tienda .cabecera .nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 1px;
+  background: var(--pn-grad-marca);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--pn-medio) var(--pn-curva);
+}
+
+.tienda .cabecera .nav a:hover {
+  color: var(--pn-texto);
+}
+
+.tienda .cabecera .nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.tienda .cabecera .acciones button {
+  transition: border-color var(--pn-medio), background var(--pn-medio), box-shadow var(--pn-medio);
+}
+
+.tienda .cabecera .acciones button:hover {
+  border-color: var(--pn-linea-rosa);
+  background: rgba(121, 68, 245, 0.08);
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.tienda .cabecera .contador {
+  background: var(--pn-grad-marca);
+  box-shadow: 0 0 0 2px var(--pn-noche), 0 0 14px rgba(121, 68, 245, 0.7);
+}
+
+/* ---------- 4. Portada con Nova y Bit ---------- */
+
+/* Una sola voz editorial: serif de alto contraste para el titular. */
+.tienda .pm16-titulo {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: clamp(44px, 5.6vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.tienda .pm16-titulo em {
+  font-family: var(--pn-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--pn-rosa);
+}
+
+.tienda .pm16-titulo span {
+  background: var(--pn-grad-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.tienda .pm16-descripcion {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.75;
+  color: var(--pn-texto-2);
+}
+
+.tienda .pm16-boton-principal,
+.tienda .pm16-boton-secundario {
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: var(--pn-r-pill);
+  font-family: var(--pn-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  transition: transform var(--pn-rapido) var(--pn-curva), box-shadow var(--pn-medio), border-color var(--pn-medio), background var(--pn-medio);
+}
+
+.tienda .pm16-boton-principal {
+  background: var(--pn-grad-marca);
+  border-color: transparent;
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.tienda .pm16-boton-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--pn-brillo);
+}
+
+.tienda .pm16-boton-secundario {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--pn-linea-2);
+}
+
+.tienda .pm16-boton-secundario:hover {
+  border-color: var(--pn-rosa);
+  color: var(--pn-rosa-polvo);
+}
+
+/* ---------- 5. Encabezados de sección coherentes ---------- */
+
+.tienda .titulo-seccion h2,
+.tienda .nx-section-head h2,
+.tienda .pm16-seccion-encabezado h2,
+.tienda .pm16-proposito-encabezado h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.tienda .etiqueta,
+.tienda .pm16-kicker {
+  letter-spacing: var(--pn-tracking-eyebrow);
+  color: var(--pn-rosa);
+}
+
+.tienda .destacado {
+  color: var(--pn-texto-3);
+  letter-spacing: 0.24em;
+}
+
+/* ---------- 6. Banner de envío gratis: misma tipografía editorial ---------- */
+
+.tienda .pc-envio-nacional h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.tienda .pc-envio-nacional h2 span {
+  font-style: italic;
+  color: var(--pn-rosa);
+}
+
+/* ---------- 7. Categorías ---------- */
+
+.tienda .nx-categoria-premium,
+.tienda .categoria-tarjeta {
+  border-radius: var(--pn-r-lg);
+  transition: transform var(--pn-medio) var(--pn-curva), border-color var(--pn-medio), box-shadow var(--pn-medio);
+}
+
+.tienda .nx-categoria-premium:hover,
+.tienda .categoria-tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pn-sombra-2);
+}
+
+/* ---------- 8. Filtros y buscador del catálogo ---------- */
+
+.tienda .filtros {
+  border-radius: var(--pn-r-lg);
+  border: 1px solid var(--pn-linea);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), transparent 60%), var(--pn-panel);
+  box-shadow: var(--pn-sombra-1);
+}
+
+.tienda .filtros select {
+  min-height: 46px;
+  padding: 0 40px 0 16px;
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea-2);
+  background-color: var(--pn-noche-2);
+  color: var(--pn-texto);
+  font-family: var(--pn-ui);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color var(--pn-rapido), box-shadow var(--pn-rapido);
+}
+
+.tienda .filtros select:hover,
+.tienda .filtros select:focus {
+  border-color: var(--pn-rosa);
+  box-shadow: var(--pn-foco);
+  outline: none;
+}
+
+/* ---------- 9. Tarjetas de producto ---------- */
+
+.tienda .ad-v4-card {
+  border-radius: var(--pn-r-lg);
+  border-color: var(--pn-linea);
+  background: var(--pn-grad-panel);
+  box-shadow: var(--pn-sombra-1);
+  overflow: hidden;
+  transition: transform var(--pn-medio) var(--pn-curva), border-color var(--pn-medio), box-shadow var(--pn-medio);
+}
+
+.tienda .ad-v4-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pn-linea-rosa);
+  box-shadow: var(--pn-sombra-2), var(--pn-brillo-suave);
+}
+
+/* El número de colección ya no queda tapado por el corazón. */
+.tienda .ad-v4-card-number {
+  top: auto;
+  right: 18px;
+  bottom: 16px;
+  font-family: var(--pn-display);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(247, 249, 254, 0.55);
+}
+
+.tienda .ad-v4-card-content h3 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.tienda .token-producto-precio {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+
+.tienda .token-producto-detalles,
+.tienda .token-producto-comprar {
+  border-radius: var(--pn-r-md);
+  font-family: var(--pn-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: transform var(--pn-rapido) var(--pn-curva), box-shadow var(--pn-medio), border-color var(--pn-medio), background var(--pn-medio);
+}
+
+.tienda .token-producto-detalles {
+  border-color: var(--pn-linea-2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tienda .token-producto-detalles:hover {
+  border-color: var(--pn-rosa);
+  background: rgba(121, 68, 245, 0.06);
+}
+
+.tienda .token-producto-comprar {
+  background: var(--pn-grad-marca);
+  border-color: transparent;
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.tienda .token-producto-comprar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--pn-brillo);
+}
+
+.tienda .token-producto-comprar:disabled {
+  background: var(--pn-panel-3);
+  box-shadow: none;
+}
+
+/* Botones dentro de la tarjeta (App.css usa .ad-v4-card-actions button). */
+.tienda .ad-v4-card-actions button {
+  border-radius: var(--pn-r-md);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.tienda .ad-v4-card-actions .token-producto-detalles {
+  border-color: var(--pn-linea-2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tienda .ad-v4-card-actions .token-producto-comprar {
+  border-color: transparent;
+  background: var(--pn-grad-marca);
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.tienda .ad-v4-card-actions .token-producto-comprar:hover:not(:disabled) {
+  background: var(--pn-grad-marca);
+  box-shadow: var(--pn-brillo);
+}
+
+.tienda .ad-v4-quickview {
+  border-radius: var(--pn-r-pill);
+  background: rgba(241, 244, 253, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.tienda .token-favorito {
+  background: rgba(5, 5, 10, 0.55);
+  border-color: var(--pn-linea-2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform var(--pn-rapido) var(--pn-curva), border-color var(--pn-medio), background var(--pn-medio);
+}
+
+.tienda .token-favorito:hover {
+  transform: scale(1.06);
+  border-color: var(--pn-rosa);
+}
+
+.tienda .ad-v4-card .token-producto-etiqueta {
+  border-radius: var(--pn-r-pill) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- 10. Beneficios y banners ---------- */
+
+.tienda .beneficios {
+  border-top: 1px solid var(--pn-linea);
+  border-bottom: 1px solid var(--pn-linea);
+}
+
+.tienda .nx-banner-editorial {
+  border-radius: var(--pn-r-xl);
+}
+
+/* ---------- 11. Pie de página ---------- */
+
+.tienda .pc-footer {
+  border-top: 1px solid var(--pn-linea);
+  background:
+    radial-gradient(50% 80% at 50% 0%, rgba(121, 68, 245, 0.07), transparent 70%),
+    var(--pn-noche);
+}
+
+/* ---------- 12. Verificación de edad con Nova y Bit ---------- */
+
+.tienda .edad-modal {
+  border-radius: var(--pn-r-xl);
+  border: 1px solid var(--pn-linea-rosa);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(121, 68, 245, 0.16), transparent 70%),
+    linear-gradient(160deg, #0c0f20, #07080d);
+  box-shadow: 0 40px 120px -30px rgba(121, 68, 245, 0.4), 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+
+.tienda .edad-mascotas {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: -64px auto 6px;
+}
+
+/* Medallones circulares: las ilustraciones tienen fondo propio. */
+.tienda .edad-mascotas img {
+  width: clamp(84px, 24vw, 108px);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  border: 2px solid rgba(151, 110, 247, 0.75);
+  background: #07080f;
+  box-shadow: 0 0 0 5px rgba(7, 8, 15, 0.9), 0 0 34px rgba(121, 68, 245, 0.55);
+}
+
+.tienda .edad-mascotas img:first-child {
+  transform: translateX(8px);
+}
+
+.tienda .edad-mascotas img:last-child {
+  transform: translateX(-8px);
+}
+
+.tienda .edad-modal .edad-icono {
+  width: 54px;
+  height: 54px;
+  font-size: 18px;
+}
+
+.tienda .edad-modal h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.tienda .edad-modal .edad-icono {
+  font-family: var(--pn-display);
+}
+
+.tienda .edad-modal .edad-boton,
+.tienda .edad-modal .edad-salir {
+  border-radius: var(--pn-r-pill);
+}
+
+.tienda .edad-modal .edad-boton {
+  background: var(--pn-grad-marca);
+  box-shadow: var(--pn-brillo-suave);
+}
+
+/* ---------- 13. Responsive ---------- */
+
+@media (max-width: 900px) {
+  .tienda .pm16-titulo {
+    font-size: clamp(42px, 11vw, 64px);
+    white-space: normal;
+  }
+}
+
+@media (max-width: 650px) {
+  .tienda .barra-superior {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .tienda .token-producto-precio {
+    font-size: 23px;
+  }
+
+  .tienda .ad-v4-card:hover {
+    transform: none;
+  }
+
+  /* Etiqueta de stock y corazón sin solaparse en tarjetas estrechas. */
+  .tienda .ad-v4-card .token-producto-etiqueta {
+    left: 10px;
+    top: 12px;
+    max-width: calc(100% - 66px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 6px 8px;
+    font-size: 8px !important;
+  }
+
+  .tienda .token-favorito {
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tienda .ad-v4-card,
+  .tienda .nx-categoria-premium,
+  .tienda .categoria-tarjeta,
+  .tienda .pm16-boton-principal,
+  .tienda .cabecera .nav a::after {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   FASE 3 — Detalle de producto, carrito y buscador
+   (clases propias de cada componente; se renderizan dentro
+   de .tienda o como modales de la tienda)
+   ========================================================== */
+
+/* ---------- Detalle de producto ---------- */
+
+.pd5-modal {
+  border-radius: var(--pn-r-xl);
+  border-color: var(--pn-linea-rosa);
+  box-shadow: 0 50px 140px -40px rgba(121, 68, 245, 0.35), 0 40px 120px rgba(0, 0, 0, 0.75);
+  font-family: var(--pn-ui);
+}
+
+.pd5-contenido h2 {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.pd5-precio-linea strong {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: clamp(30px, 2.6vw, 38px);
+  letter-spacing: -0.02em;
+}
+
+.pd5-comprar,
+.pd5-consultar {
+  border-radius: var(--pn-r-md);
+  transition: transform var(--pn-rapido) var(--pn-curva), box-shadow var(--pn-medio), border-color var(--pn-medio);
+}
+
+.pd5-comprar {
+  border-color: transparent;
+  background: var(--pn-grad-marca);
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.pd5-comprar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--pn-brillo);
+}
+
+.pd5-consultar:hover {
+  border-color: var(--pn-rosa);
+}
+
+.pd5-cantidad {
+  border-radius: var(--pn-r-md);
+  overflow: hidden;
+}
+
+.pd5-stage {
+  border-radius: var(--pn-r-lg);
+}
+
+/* ---------- Carrito ---------- */
+
+.cp6-panel {
+  font-family: var(--pn-ui);
+}
+
+.cp6-total-final strong {
+  font-family: var(--pn-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.cp6-confirmar,
+.cp6-explorar {
+  border-radius: var(--pn-r-pill);
+  background: var(--pn-grad-marca);
+  box-shadow: var(--pn-brillo-suave);
+  transition: transform var(--pn-rapido) var(--pn-curva), box-shadow var(--pn-medio);
+}
+
+.cp6-confirmar:hover:not(:disabled),
+.cp6-explorar:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--pn-brillo);
+}
+
+.cp6-confirmar:disabled {
+  background: var(--pn-panel-3);
+  box-shadow: none;
+}
+
+.cp6-cliente input {
+  border-radius: var(--pn-r-md);
+  transition: border-color var(--pn-rapido), box-shadow var(--pn-rapido);
+}
+
+.cp6-cliente input:focus {
+  outline: none;
+  border-color: var(--pn-rosa);
+  box-shadow: var(--pn-foco);
+}
+
+/* ---------- Buscador ---------- */
+
+.bp7-input-wrap {
+  border-radius: var(--pn-r-md);
+  transition: border-color var(--pn-rapido), box-shadow var(--pn-rapido);
+}
+
+.bp7-input-wrap:focus-within {
+  border-color: var(--pn-rosa);
+  box-shadow: var(--pn-foco);
+}
+
+.bp7-resultados {
+  border-radius: var(--pn-r-lg);
+  border-color: var(--pn-linea-rosa);
+  box-shadow: var(--pn-sombra-2);
+}
+
+/* ---------- Combos: misma voz que el resto ---------- */
+
+.cbp-encabezado h2,
+.cbp-cuerpo h3,
+.cbp-precios strong,
+.cbp-detalle-info h3,
+.cbp-desglose-precio {
+  font-family: var(--pn-display);
+}

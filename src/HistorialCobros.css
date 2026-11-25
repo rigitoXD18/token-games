@@ -1,0 +1,27 @@
+.hc20-panel{color:#fff;font-family:inherit}
+.hc20-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hc20-header h3{margin:0 0 6px;font-size:24px}
+.hc20-header p{margin:0;color:#a4a8ba;font-size:13px}
+.hc20-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid #8e61f7;border-radius:9px;background:#14182f;color:#fff;cursor:pointer;font-weight:750}
+.hc20-btn:disabled{opacity:.5;cursor:wait}
+.hc20-resumen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.hc20-card{padding:20px;background:#141729;border:1px solid #ffffff20;border-radius:12px}
+.hc20-card small{display:block;margin-bottom:8px;color:#aaafc5}
+.hc20-card strong{font-size:26px;display:block}
+.hc20-card span{display:block;margin-top:5px;font-size:12px;color:#8d92a7}
+.hc20-filtros{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.hc20-filtros button{padding:9px 13px;border:1px solid #ffffff29;border-radius:8px;background:#141626;color:#d2d6e5;cursor:pointer}
+.hc20-filtros button.activo{background:#8e61f7;border-color:#8e61f7;color:#fff}
+.hc20-tabla-contenedor{overflow-x:auto;border:1px solid #ffffff22;border-radius:12px}
+.hc20-tabla{width:100%;border-collapse:collapse;min-width:760px}
+.hc20-tabla th{padding:15px 12px;background:#3f246e;color:#fff;font-size:12px;text-align:left}
+.hc20-tabla td{padding:14px 12px;border-top:1px solid #ffffff15;font-size:12px;vertical-align:middle}
+.hc20-tabla tbody tr:hover{background:#ffffff08}
+.hc20-pagado,.hc20-pendiente{display:inline-flex;align-items:center;gap:5px;font-weight:850}
+.hc20-pagado{color:#9df3bd}
+.hc20-pendiente{color:#ffd08b}
+.hc20-cancelado{color:#ff9aa7;font-weight:850}
+.hc20-error{padding:14px;background:#1b224b;border:1px solid #8b5df6;color:#b9f4fd;border-radius:9px;margin-bottom:16px}
+.hc20-vacio{padding:30px;text-align:center;color:#a3a8ba}
+.hc20-nota{color:#a3a8ba;font-size:12px;line-height:1.5}
+@media(max-width:600px){.hc20-resumen{grid-template-columns:1fr}.hc20-card strong{font-size:23px}}

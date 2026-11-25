@@ -1,0 +1,35 @@
+
+/* TOKEN GAMES - Envío gratis nacional */
+
+.cp6-envio-gratis {
+  margin: 18px 0;
+  padding: 18px;
+  background: linear-gradient(135deg, #0c0e1d, #0d1234);
+  border: 1px solid #7038f4;
+  border-radius: 16px;
+  color: #ffffff;
+}
+
+.cp6-envio-gratis strong {
+  color: #9368f7;
+}
+
+.cp6-envio-gratis p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.cp6-envio-progreso {
+  height: 8px;
+  margin-top: 12px;
+  background: #22274a;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.cp6-envio-progreso-barra {
+  height: 100%;
+  background: linear-gradient(90deg, #7038f4, #74e9fb);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}

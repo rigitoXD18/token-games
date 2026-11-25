@@ -1,0 +1,288 @@
+/* ==========================================================
+   TOKEN GAMES — Sistema visual (tokens + base reutilizable)
+   ----------------------------------------------------------
+   Parte de la paleta existente (#7944f5, #976ef7, #06060a,
+   #0b0d19, #f7f9fe, #a9acb8) y la refina. Se carga después de
+   todos los estilos de componentes (ver main.jsx).
+
+   Componentes reutilizables (prefijo pn-):
+     .pn-eyebrow  .pn-titulo  .pn-texto
+     .pn-btn  .pn-btn--primario  .pn-btn--fantasma  .pn-btn--sutil
+     .pn-input  .pn-card  .pn-card--interactiva  .pn-badge
+     .pn-divisor  .pn-seccion
+   ========================================================== */
+
+:root {
+  /* ---------- Color: base nocturna ---------- */
+  --pn-noche: #05050a;
+  --pn-noche-2: #080910;
+  --pn-panel: #0a0c16;
+  --pn-panel-2: #0f111e;
+  --pn-panel-3: #14172e;
+
+  /* ---------- Color: marca (refinada, misma familia) ---------- */
+  --pn-fucsia: #7944f5;          /* acento principal de marca */
+  --pn-fucsia-vivo: #9368f7;     /* hover / brillo */
+  --pn-rosa: #73e9fb;            /* texto de acento legible */
+  --pn-rosa-polvo: #bcf5fd;      /* detalles finos */
+  --pn-vino: #371178;            /* profundidad */
+  --pn-ciruela: #0e122e;
+
+  /* ---------- Color: texto ---------- */
+  --pn-texto: #f1f4fd;
+  --pn-texto-2: #b9bdcd;
+  --pn-texto-3: #84889a;
+
+  /* ---------- Color: estados ---------- */
+  --pn-exito: #5be3a6;
+  --pn-aviso: #ffc879;
+  --pn-error: #ff7d8f;
+
+  /* ---------- Líneas y superficies ---------- */
+  --pn-linea: rgba(255, 255, 255, 0.08);
+  --pn-linea-2: rgba(255, 255, 255, 0.14);
+  --pn-linea-rosa: rgba(151, 110, 247, 0.24);
+  --pn-velo: rgba(255, 255, 255, 0.03);
+
+  /* ---------- Gradientes ---------- */
+  --pn-grad-marca: linear-gradient(120deg, #7944f5 0%, #976ef7 55%, #7debfc 100%);
+  --pn-grad-panel: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 45%), var(--pn-panel);
+  --pn-grad-aurora: radial-gradient(60% 50% at 80% 0%, rgba(121, 68, 245, 0.16), transparent 70%),
+                    radial-gradient(45% 40% at 0% 100%, rgba(151, 110, 247, 0.08), transparent 70%);
+
+  /* ---------- Tipografía ---------- */
+  --pn-display: "Chakra Petch", "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pn-ui: "Outfit", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  --pn-t-xs: 11px;
+  --pn-t-sm: 13px;
+  --pn-t-md: 15px;
+  --pn-t-lg: 18px;
+  --pn-t-xl: clamp(24px, 2.2vw, 30px);
+  --pn-t-2xl: clamp(32px, 3.6vw, 52px);
+  --pn-t-3xl: clamp(42px, 5.4vw, 84px);
+
+  --pn-tracking-eyebrow: 0.24em;
+
+  /* ---------- Espaciado (escala de 4) ---------- */
+  --pn-e-1: 4px;
+  --pn-e-2: 8px;
+  --pn-e-3: 12px;
+  --pn-e-4: 16px;
+  --pn-e-5: 24px;
+  --pn-e-6: 32px;
+  --pn-e-7: 48px;
+  --pn-e-8: 72px;
+  --pn-e-9: 112px;
+  --pn-gutter: max(5vw, 20px);
+
+  /* ---------- Radios ---------- */
+  --pn-r-sm: 10px;
+  --pn-r-md: 14px;
+  --pn-r-lg: 20px;
+  --pn-r-xl: 28px;
+  --pn-r-pill: 999px;
+
+  /* ---------- Sombras y brillo ---------- */
+  --pn-sombra-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -18px rgba(0, 0, 0, 0.9);
+  --pn-sombra-2: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px -28px rgba(0, 0, 0, 0.95);
+  --pn-brillo: 0 0 0 1px rgba(121, 68, 245, 0.18), 0 18px 50px -22px rgba(121, 68, 245, 0.55);
+  --pn-brillo-suave: 0 12px 34px -16px rgba(121, 68, 245, 0.55);
+  --pn-foco: 0 0 0 3px rgba(151, 110, 247, 0.35);
+
+  /* ---------- Movimiento ---------- */
+  --pn-curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pn-rapido: 160ms;
+  --pn-medio: 280ms;
+  --pn-lento: 520ms;
+}
+
+/* ==========================================================
+   BASE REUTILIZABLE
+   ========================================================== */
+
+.pn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pn-e-2);
+  font-family: var(--pn-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--pn-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--pn-rosa);
+}
+
+.pn-titulo {
+  margin: 0;
+  font-family: var(--pn-display);
+  font-weight: 400;
+  font-size: var(--pn-t-2xl);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--pn-texto);
+}
+
+.pn-titulo em {
+  font-style: italic;
+  color: var(--pn-rosa);
+}
+
+.pn-texto {
+  margin: 0;
+  font-family: var(--pn-ui);
+  font-size: var(--pn-t-md);
+  line-height: 1.7;
+  color: var(--pn-texto-2);
+}
+
+.pn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pn-e-2);
+  min-height: 46px;
+  padding: 0 var(--pn-e-5);
+  border-radius: var(--pn-r-pill);
+  border: 1px solid transparent;
+  font-family: var(--pn-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--pn-rapido) var(--pn-curva), box-shadow var(--pn-medio) var(--pn-curva),
+              background var(--pn-medio) var(--pn-curva), border-color var(--pn-medio) var(--pn-curva),
+              color var(--pn-medio) var(--pn-curva);
+}
+
+.pn-btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+.pn-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.pn-btn--primario {
+  background: var(--pn-grad-marca);
+  color: #fff;
+  box-shadow: var(--pn-brillo-suave);
+}
+
+.pn-btn--primario:hover:not(:disabled) { box-shadow: var(--pn-brillo); transform: translateY(-1px); }
+
+.pn-btn--fantasma {
+  background: transparent;
+  border-color: var(--pn-linea-2);
+  color: var(--pn-texto);
+}
+
+.pn-btn--fantasma:hover:not(:disabled) { border-color: var(--pn-rosa); color: var(--pn-rosa-polvo); }
+
+.pn-btn--sutil {
+  background: var(--pn-velo);
+  border-color: var(--pn-linea);
+  color: var(--pn-texto-2);
+}
+
+.pn-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 var(--pn-e-4);
+  border-radius: var(--pn-r-md);
+  border: 1px solid var(--pn-linea-2);
+  background: rgba(5, 5, 10, 0.6);
+  color: var(--pn-texto);
+  font-family: var(--pn-ui);
+  font-size: var(--pn-t-md);
+  transition: border-color var(--pn-rapido), box-shadow var(--pn-rapido), background var(--pn-rapido);
+}
+
+.pn-input::placeholder { color: var(--pn-texto-3); }
+.pn-input:focus { outline: none; border-color: var(--pn-rosa); box-shadow: var(--pn-foco); background: rgba(5, 5, 10, 0.85); }
+
+.pn-card {
+  position: relative;
+  border-radius: var(--pn-r-lg);
+  border: 1px solid var(--pn-linea);
+  background: var(--pn-grad-panel);
+  box-shadow: var(--pn-sombra-1);
+}
+
+.pn-card--interactiva { transition: transform var(--pn-medio) var(--pn-curva), border-color var(--pn-medio), box-shadow var(--pn-medio); }
+.pn-card--interactiva:hover { transform: translateY(-3px); border-color: var(--pn-linea-rosa); box-shadow: var(--pn-sombra-2), var(--pn-brillo-suave); }
+
+.pn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--pn-r-pill);
+  border: 1px solid var(--pn-linea-rosa);
+  background: rgba(121, 68, 245, 0.1);
+  color: var(--pn-rosa-polvo);
+  font-family: var(--pn-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pn-divisor {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--pn-linea-rosa) 20%, rgba(121, 68, 245, 0.5) 50%, var(--pn-linea-rosa) 80%, transparent);
+}
+
+.pn-seccion {
+  padding: var(--pn-e-9) var(--pn-gutter) var(--pn-e-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-btn, .pn-card--interactiva { transition: none; }
+}
+
+/* ==========================================================
+   Accesibilidad (fase 6, WCAG 2.1 AA)
+   ========================================================== */
+
+/* Foco visible de respaldo en TODAS las páginas (tienda, seguimiento,
+   políticas, panel). :where() no suma especificidad: los estilos de
+   foco propios de cada componente siguen mandando. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--pn-rosa);
+  outline-offset: 3px;
+}
+
+/* El destino del enlace de salto recibe foco sin mostrar un recuadro. */
+main[tabindex="-1"]:focus { outline: none; }
+
+/* «Saltar al contenido»: invisible hasta que se navega con el teclado. */
+.pn-saltar {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 4000;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--pn-fucsia);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.15s ease;
+}
+.pn-saltar:focus-visible { transform: none; outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Movimiento reducido: detiene animaciones decorativas en bucle
+   (órbitas, marquesina, brillos) y desplazamientos suaves. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mientras llega una página cargada bajo demanda (políticas, seguimiento). */
+.pn-cargando-pagina {
+  min-height: 100vh;
+  background: var(--pn-noche);
+}
