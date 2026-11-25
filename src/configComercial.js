@@ -5,6 +5,6 @@
 // del catálogo PDF; en desarrollo local, backend/dev-local.js la toma
 // de este archivo si no está definida.
 
-export const WHATSAPP_COMERCIAL = "593986472613";
-export const WHATSAPP_VISIBLE = "+593 98 647 2613";
+export const WHATSAPP_COMERCIAL = "593994193786";
+export const WHATSAPP_VISIBLE = "+593 99 419 3786";
 export const CORREO_COMERCIAL = "contacto@tokengames.ec";

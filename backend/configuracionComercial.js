@@ -14,7 +14,7 @@ export function whatsappComercial() {
   return /^[0-9]{10,15}$/.test(valor) ? valor : null;
 }
 
-// Presentación legible para pantallas: +593 98 647 2613
+// Presentación legible para pantallas: +593 99 419 3786
 export function whatsappLegible(numero) {
   if (!numero) return null;
   const m = numero.match(/^(\d{3})(\d{2})(\d{3})(\d+)$/);
