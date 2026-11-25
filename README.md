@@ -43,7 +43,7 @@ Categorías del catálogo: **Videojuegos, Consolas, Streaming, Gift Cards y Acce
 - Capas de estilo propias: `src/estilos/token-gamer.css` (tienda) y
   `src/estilos/token-admin.css` (panel). Se cargan al final y se pueden ajustar sin tocar
   los componentes.
-- Mascotas originales **Nova** (exploradora gamer) y **Bit** (robot de soporte), y logo
+- Mascotas originales **67** (exploradora gamer) y **Melo** (robot de soporte), y logo
   nuevo en `public/`.
 - Accesibilidad: botones de acción con contraste AA, foco de teclado visible y
   animaciones que respetan "reducir movimiento".

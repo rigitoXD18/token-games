@@ -76,7 +76,7 @@ export default function GuiaProducto({ producto }) {
       >
         <p className="pngp-anfitrion">
           <img src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="64px" alt="" width="1254" height="1254" loading="lazy" />
-          <span><strong>Nova te explica</strong> cómo empezar a jugar.</span>
+          <span><strong>67 te explica</strong> cómo empezar a jugar.</span>
         </p>
         <ul className="pngp-lista">
           {guia.uso.map((linea) => (
@@ -95,7 +95,7 @@ export default function GuiaProducto({ producto }) {
       >
         <p className="pngp-anfitrion pngp-bit">
           <img src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="64px" alt="" width="1254" height="1254" loading="lazy" />
-          <span><strong>Bit te cubre</strong>: seguridad y soporte.</span>
+          <span><strong>Melo te cubre</strong>: seguridad y soporte.</span>
         </p>
         <ul className="pngp-lista">
           {guia.cuidado.map((linea) => (

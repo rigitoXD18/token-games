@@ -12,8 +12,8 @@ import { srcSetMascota } from "./mascotas.js";
 // ============================================================
 
 const MASCOTAS = {
-  nova: { src: urlRuta("/mascotas/nova.webp"), nombre: "Nova" },
-  bit: { src: urlRuta("/mascotas/bit.webp"), nombre: "Bit" }
+  nova: { src: urlRuta("/mascotas/nova.webp"), nombre: "67" },
+  bit: { src: urlRuta("/mascotas/bit.webp"), nombre: "Melo" }
 };
 
 export default function AnfitrionMascota({

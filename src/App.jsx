@@ -3323,7 +3323,7 @@ export default function App() {
             <p>
 
               Tu tienda de videojuegos y streaming en Ecuador.
-              Nova y Bit te acompañan desde el primer clic hasta tu próxima partida.
+              67 y Melo te acompañan desde el primer clic hasta tu próxima partida.
 
             </p>
 

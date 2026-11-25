@@ -97,7 +97,7 @@ export function PortadaMascotas({ onExplorar }) {
         </p>
 
         <p className="pm16-personajes-intro">
-          <strong>Nova y Bit</strong>, tu dúo de soporte,
+          <strong>67 y Melo</strong>, tu dúo de soporte,
           te guían para elegir plataforma, región
           y el plan perfecto para ti.
         </p>
@@ -164,7 +164,7 @@ export function PortadaMascotas({ onExplorar }) {
         <img
           className="pm16-mascota pm16-nova"
           src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 280px, 470px" width="1254" height="1254"
-          alt="Nova, la guía exploradora de TOKEN GAMES"
+          alt="67, la guía exploradora de TOKEN GAMES"
           fetchPriority="high"
           decoding="async"
         />
@@ -174,7 +174,7 @@ export function PortadaMascotas({ onExplorar }) {
         <img
           className="pm16-mascota pm16-bit"
           src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 280px, 470px" width="1254" height="1254"
-          alt="Bit, el robot de soporte de TOKEN GAMES"
+          alt="Melo, el robot de soporte de TOKEN GAMES"
           fetchPriority="high"
           decoding="async"
         />
@@ -189,8 +189,8 @@ export function PortadaMascotas({ onExplorar }) {
         {/* IDENTIFICACIÓN DE LAS MASCOTAS */}
 
         <div className="pm16-nombres">
-          <span>NOVA ◆</span>
-          <span>BIT ▲</span>
+          <span>67 ◆</span>
+          <span>MELO ▲</span>
         </div>
 
         <span className="pm16-firma">
@@ -324,13 +324,13 @@ export function NosotrosToken() {
 
               <img
                 src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 344px, 636px" width="1254" height="1254"
-                alt="Nova, personaje oficial de TOKEN GAMES"
+                alt="67, personaje oficial de TOKEN GAMES"
                 loading="lazy"
                 decoding="async"
               />
 
               <span className="pm16-personaje-numero">
-                01 / NOVA
+                01 / 67
               </span>
             </div>
 
@@ -339,10 +339,10 @@ export function NosotrosToken() {
                 LA EXPLORADORA DE TOKEN GAMES
               </span>
 
-              <h3>Nova ◆</h3>
+              <h3>67 ◆</h3>
 
               <p>
-                Nova es curiosa, rápida y
+                67 es curiosa, rápida y
                 competitiva. Siempre está al día
                 con los lanzamientos, los estrenos
                 de streaming y las mejores
@@ -371,13 +371,13 @@ export function NosotrosToken() {
 
               <img
                 src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 344px, 636px" width="1254" height="1254"
-                alt="Bit, personaje oficial de TOKEN GAMES"
+                alt="Melo, personaje oficial de TOKEN GAMES"
                 loading="lazy"
                 decoding="async"
               />
 
               <span className="pm16-personaje-numero">
-                02 / BIT
+                02 / MELO
               </span>
             </div>
 
@@ -386,10 +386,10 @@ export function NosotrosToken() {
                 EL ROBOT DE SOPORTE DE TOKEN GAMES
               </span>
 
-              <h3>Bit ▲</h3>
+              <h3>Melo ▲</h3>
 
               <p>
-                Bit es preciso, confiable y
+                Melo es preciso, confiable y
                 nunca se desconecta. Se encarga
                 de que tus códigos lleguen bien,
                 tus cuentas funcionen y tu
@@ -397,7 +397,7 @@ export function NosotrosToken() {
               </p>
 
               <p>
-                Si algo falla, Bit lo resuelve:
+                Si algo falla, Melo lo resuelve:
                 activaciones, regiones, renovaciones
                 y seguimiento de envíos, con
                 información clara en cada paso.

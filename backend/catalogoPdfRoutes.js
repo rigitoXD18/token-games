@@ -917,8 +917,8 @@ function construirHTML({
   ${
     mascotas?.nova && mascotas?.bit
       ? `<div class="portada-mascotas">
-          <img src="${mascotas.nova}" alt="Nova" />
-          <img src="${mascotas.bit}" alt="Bit" />
+          <img src="${mascotas.nova}" alt="67" />
+          <img src="${mascotas.bit}" alt="Melo" />
         </div>`
       : ""
   }
