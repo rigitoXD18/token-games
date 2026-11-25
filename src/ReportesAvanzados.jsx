@@ -1,3 +1,4 @@
+import { urlRuta } from "./rutas.js";
 
 import { useState } from "react";
 import {
@@ -229,7 +230,7 @@ export default function ReportesAvanzados() {
 
       async function insertarLogo(hoja) {
         try {
-          const respuesta = await fetch("/logo.png");
+          const respuesta = await fetch(urlRuta("/logo.png"));
 
           if (!respuesta.ok) {
             console.warn("No se encontró public/logo.png");

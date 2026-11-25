@@ -1,3 +1,4 @@
+import { urlRuta } from "../rutas.js";
 import { useId, useState } from "react";
 import { srcSetMascota } from "./mascotas.js";
 import { BookOpen, Sparkles, ShieldCheck, Check } from "lucide-react";
@@ -74,7 +75,7 @@ export default function GuiaProducto({ producto }) {
         className="pngp-panel"
       >
         <p className="pngp-anfitrion">
-          <img src="/mascotas/nova.webp" srcSet={srcSetMascota("nova")} sizes="64px" alt="" width="1254" height="1254" loading="lazy" />
+          <img src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="64px" alt="" width="1254" height="1254" loading="lazy" />
           <span><strong>Nova te explica</strong> cómo empezar a jugar.</span>
         </p>
         <ul className="pngp-lista">
@@ -93,7 +94,7 @@ export default function GuiaProducto({ producto }) {
         className="pngp-panel"
       >
         <p className="pngp-anfitrion pngp-bit">
-          <img src="/mascotas/bit.webp" srcSet={srcSetMascota("bit")} sizes="64px" alt="" width="1254" height="1254" loading="lazy" />
+          <img src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="64px" alt="" width="1254" height="1254" loading="lazy" />
           <span><strong>Bit te cubre</strong>: seguridad y soporte.</span>
         </p>
         <ul className="pngp-lista">

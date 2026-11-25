@@ -1,3 +1,4 @@
+import { urlRuta } from "./rutas.js";
 
 import { useState } from "react";
 import { srcSetMascota } from "./tienda/mascotas.js";
@@ -59,8 +60,8 @@ export default function Login({ onLogin }) {
       <aside className="pn-login-arte" aria-hidden="true">
         <div className="pn-login-arte-halo" />
         <div className="pn-login-mascotas">
-          <img src="/mascotas/nova.webp" srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 120px, 220px" alt="" width="1254" height="1254" decoding="async" />
-          <img src="/mascotas/bit.webp" srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 120px, 220px" alt="" width="1254" height="1254" decoding="async" />
+          <img src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 120px, 220px" alt="" width="1254" height="1254" decoding="async" />
+          <img src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 120px, 220px" alt="" width="1254" height="1254" decoding="async" />
         </div>
         <span className="pn-login-arte-marca">TOKEN GAMES · CONTROL CENTER</span>
         <p className="pn-login-arte-frase">

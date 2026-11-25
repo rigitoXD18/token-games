@@ -1,3 +1,4 @@
+import { urlRuta } from "./rutas.js";
 import { srcSetMascota } from "./tienda/mascotas.js";
 
 import {
@@ -162,7 +163,7 @@ export function PortadaMascotas({ onExplorar }) {
 
         <img
           className="pm16-mascota pm16-nova"
-          src="/mascotas/nova.webp" srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 280px, 470px" width="1254" height="1254"
+          src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 280px, 470px" width="1254" height="1254"
           alt="Nova, la guía exploradora de TOKEN GAMES"
           fetchPriority="high"
           decoding="async"
@@ -172,7 +173,7 @@ export function PortadaMascotas({ onExplorar }) {
 
         <img
           className="pm16-mascota pm16-bit"
-          src="/mascotas/bit.webp" srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 280px, 470px" width="1254" height="1254"
+          src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 280px, 470px" width="1254" height="1254"
           alt="Bit, el robot de soporte de TOKEN GAMES"
           fetchPriority="high"
           decoding="async"
@@ -207,9 +208,9 @@ export function PortadaMascotas({ onExplorar }) {
 // Manifiesto TOKEN GAMES: Nosotros, Propósito y Compromiso en pestañas.
 // Todo el contenido se conserva; solo se muestra una parte a la vez.
 const PESTANAS = [
-  { id: "nosotros", texto: "Quiénes somos", mascota: "/mascotas/nova.webp" },
-  { id: "proposito", texto: "Nuestro propósito", mascota: "/mascotas/nova.webp" },
-  { id: "compromiso", texto: "Nuestro compromiso", mascota: "/mascotas/bit.webp" }
+  { id: "nosotros", texto: "Quiénes somos", mascota: urlRuta("/mascotas/nova.webp") },
+  { id: "proposito", texto: "Nuestro propósito", mascota: urlRuta("/mascotas/nova.webp") },
+  { id: "compromiso", texto: "Nuestro compromiso", mascota: urlRuta("/mascotas/bit.webp") }
 ];
 
 function pestanaDesdeHash() {
@@ -322,7 +323,7 @@ export function NosotrosToken() {
               />
 
               <img
-                src="/mascotas/nova.webp" srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 344px, 636px" width="1254" height="1254"
+                src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="(max-width: 600px) 344px, 636px" width="1254" height="1254"
                 alt="Nova, personaje oficial de TOKEN GAMES"
                 loading="lazy"
                 decoding="async"
@@ -369,7 +370,7 @@ export function NosotrosToken() {
               />
 
               <img
-                src="/mascotas/bit.webp" srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 344px, 636px" width="1254" height="1254"
+                src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="(max-width: 600px) 344px, 636px" width="1254" height="1254"
                 alt="Bit, personaje oficial de TOKEN GAMES"
                 loading="lazy"
                 decoding="async"

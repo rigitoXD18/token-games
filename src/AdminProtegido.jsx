@@ -1,3 +1,4 @@
+import { urlRuta } from "./rutas.js";
 
 import {
   useCallback,
@@ -428,7 +429,7 @@ export default function AdminProtegido() {
       >
         <div className="token-sidebar-logo">
           <img
-            src="/logo-web.webp"
+            src={urlRuta("/logo-web.webp")}
             alt="TOKEN GAMES"
           />
 

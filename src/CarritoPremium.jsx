@@ -1,4 +1,5 @@
 import { srcSetMascota } from "./tienda/mascotas.js";
+import { urlRuta } from "./rutas.js";
 
 import {
   useCallback,
@@ -296,8 +297,8 @@ export default function CarritoPremium({
           {pedidoConfirmado && !hayArticulos && (
             <div className="cp6-confirmado" role="status" aria-live="polite">
               <div className="cp6-confirmado-mascotas" aria-hidden="true">
-                <img src="/mascotas/nova.webp" srcSet={srcSetMascota("nova")} sizes="96px" alt="" width="1254" height="1254" />
-                <img src="/mascotas/bit.webp" srcSet={srcSetMascota("bit")} sizes="96px" alt="" width="1254" height="1254" />
+                <img src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="96px" alt="" width="1254" height="1254" />
+                <img src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="96px" alt="" width="1254" height="1254" />
               </div>
               <span className="cp6-confirmado-etiqueta">Pedido registrado</span>
               <h3>¡Gracias! Tu pedido está reservado.</h3>
@@ -765,7 +766,7 @@ export default function CarritoPremium({
                   />
                   <span>
                     He leído y acepto los{" "}
-                    <a href="/politicas" target="_blank" rel="noopener noreferrer">
+                    <a href={urlRuta("/politicas")} target="_blank" rel="noopener noreferrer">
                       términos de compra y la política de privacidad
                     </a>
                     .

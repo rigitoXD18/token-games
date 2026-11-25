@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { srcSetMascota } from "./tienda/mascotas.js";
+import { rutaActual as rutaDeLaApp, urlRuta } from "./rutas.js";
 import API from "./apiConfig.js";
 import { WHATSAPP_COMERCIAL, WHATSAPP_VISIBLE, CORREO_COMERCIAL } from "./configComercial.js";
 import AvisosToken from "./tienda/AvisosToken.jsx";
@@ -747,13 +748,7 @@ export default function App() {
 
   const rutaPromociones =
 
-    window.location.pathname.replace(
-
-      /\/+$/,
-
-      ""
-
-    ) === "/admin/promociones";
+    rutaDeLaApp() === "/admin/promociones";
 
   // ==========================================
 
@@ -2258,7 +2253,7 @@ export default function App() {
 
   // Ruta pública de información y privacidad (sin React Router).
 
-  const rutaActual = window.location.pathname.replace(/\/+$/, "");
+  const rutaActual = rutaDeLaApp();
   const rutaPoliticas = rutaActual === "/politicas";
   const rutaSeguimiento = rutaActual === "/seguimiento";
 
@@ -2321,7 +2316,7 @@ export default function App() {
 
           <img
 
-            src="/logo-web.webp"
+            src={urlRuta("/logo-web.webp")}
 
             alt="TOKEN GAMES"
 
@@ -2389,13 +2384,13 @@ export default function App() {
 
           </a>
 
-          <a href="/seguimiento">
+          <a href={urlRuta("/seguimiento")}>
 
             Mi pedido
 
           </a>
 
-          <a href="/politicas">
+          <a href={urlRuta("/politicas")}>
 
             Políticas
 
@@ -3386,12 +3381,12 @@ export default function App() {
 
           <nav aria-label="Información y políticas de TOKEN GAMES" className="pc-footer-enlaces">
 
-            <a href="/seguimiento">Seguimiento de pedido</a>
-            <a href="/politicas">Términos y condiciones</a>
+            <a href={urlRuta("/seguimiento")}>Seguimiento de pedido</a>
+            <a href={urlRuta("/politicas")}>Términos y condiciones</a>
 
-            <a href="/politicas">Privacidad</a>
+            <a href={urlRuta("/politicas")}>Privacidad</a>
 
-            <a href="/politicas">Cambios y devoluciones</a>
+            <a href={urlRuta("/politicas")}>Cambios y devoluciones</a>
 
           </nav>
 

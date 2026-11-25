@@ -1,5 +1,6 @@
 
 import { useEffect, useRef } from "react";
+import { urlRuta } from "./rutas.js";
 import {
   X,
   ArrowUpRight,
@@ -255,7 +256,7 @@ export default function MenuMovilPremium({
             <button
               type="button"
               onClick={() => {
-                window.location.href = "/seguimiento";
+                window.location.href = urlRuta("/seguimiento");
               }}
             >
               Consultar mi pedido <ArrowRight size={17} />

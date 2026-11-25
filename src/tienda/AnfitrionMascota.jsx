@@ -1,3 +1,4 @@
+import { urlRuta } from "../rutas.js";
 import "./tienda-componentes.css";
 import { srcSetMascota } from "./mascotas.js";
 
@@ -11,8 +12,8 @@ import { srcSetMascota } from "./mascotas.js";
 // ============================================================
 
 const MASCOTAS = {
-  nova: { src: "/mascotas/nova.webp", nombre: "Nova" },
-  bit: { src: "/mascotas/bit.webp", nombre: "Bit" }
+  nova: { src: urlRuta("/mascotas/nova.webp"), nombre: "Nova" },
+  bit: { src: urlRuta("/mascotas/bit.webp"), nombre: "Bit" }
 };
 
 export default function AnfitrionMascota({

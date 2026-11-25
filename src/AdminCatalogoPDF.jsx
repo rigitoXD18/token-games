@@ -1,3 +1,4 @@
+import { urlRuta } from "./rutas.js";
 import API from "./apiConfig.js";
 import { srcSetMascota } from "./tienda/mascotas.js";
 import {
@@ -394,10 +395,10 @@ export default function AdminCatalogoPDF() {
       <div className="cat12-encabezado">
         {/* Identidad: logo original + Nova y Bit */}
         <div className="cat14-marca" aria-hidden="true">
-          <img className="cat14-logo" src="/logo-web.webp" alt="" width="256" height="256" />
+          <img className="cat14-logo" src={urlRuta("/logo-web.webp")} alt="" width="256" height="256" />
           <div className="cat14-mascotas">
-            <img src="/mascotas/nova.webp" srcSet={srcSetMascota("nova")} sizes="96px" alt="" width="1254" height="1254" />
-            <img src="/mascotas/bit.webp" srcSet={srcSetMascota("bit")} sizes="96px" alt="" width="1254" height="1254" />
+            <img src={urlRuta("/mascotas/nova.webp")} srcSet={srcSetMascota("nova")} sizes="96px" alt="" width="1254" height="1254" />
+            <img src={urlRuta("/mascotas/bit.webp")} srcSet={srcSetMascota("bit")} sizes="96px" alt="" width="1254" height="1254" />
           </div>
         </div>
 

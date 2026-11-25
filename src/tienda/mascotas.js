@@ -4,14 +4,16 @@
 //
 //   <img src={MASCOTAS.nova} srcSet={srcSetMascota("nova")} sizes="64px" … />
 
+import { urlRuta } from "../rutas.js";
+
 export const MASCOTAS = {
-  nova: "/mascotas/nova.webp",
-  bit: "/mascotas/bit.webp"
+  nova: urlRuta("/mascotas/nova.webp"),
+  bit: urlRuta("/mascotas/bit.webp")
 };
 
 export function srcSetMascota(nombre) {
   return [128, 320, 640]
-    .map((ancho) => `/mascotas/${nombre}-${ancho}.webp ${ancho}w`)
-    .concat(`/mascotas/${nombre}.webp 1254w`)
+    .map((ancho) => `${urlRuta(`/mascotas/${nombre}-${ancho}.webp`)} ${ancho}w`)
+    .concat(`${urlRuta(`/mascotas/${nombre}.webp`)} 1254w`)
     .join(", ");
 }

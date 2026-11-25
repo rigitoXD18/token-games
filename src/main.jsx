@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
 
 import App from "./App.jsx";
+import { rutaActual } from "./rutas.js";
 import "./index.css";
 
 // Sistema visual TOKEN GAMES: se carga al final para refinar los estilos
@@ -18,7 +19,7 @@ import "./estilos/token-gamer.css";
 // eslint-disable-next-line react-refresh/only-export-components
 const AdminProtegido = lazy(() => import("./AdminProtegido.jsx"));
 
-const esAdmin = window.location.pathname.replace(/\/+$/, "") === "/admin";
+const esAdmin = rutaActual() === "/admin";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
